@@ -1,0 +1,3 @@
+after place : PLACED stock = 3
+after ship  : SHIPPED stock = 3
+after cancel: CANCELLED stock = 5
