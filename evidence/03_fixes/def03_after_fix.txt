@@ -1,0 +1,3 @@
+after ship  : SHIPPED stock = 3
+cancel raised ValueError: invalid transition
+after cancel: SHIPPED stock = 3
