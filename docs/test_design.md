@@ -324,4 +324,58 @@ existing ID is invalid.
 
 ## 6. Traceability matrix
 
-_To be added after the tests are implemented._
+Test locations: functions named `test_discount_*`, `test_shipping_*`,
+`test_order_total*` are in `tests/test_pricing.py`; all other functions are
+in `tests/test_orders.py`, except those marked *(starter)*, which are in
+`tests/test_starter.py`. Values in brackets are pytest parameter IDs; `*`
+means all parameter sets of that test.
+
+### 6.1 Requirement → design items → tests
+
+| Req. | Design items | Automated tests | Defect found |
+|------|--------------|-----------------|--------------|
+| P1 | EP-D-I1, EP-S-I1, N1, BV-D1, BV-S1 (invalid); BV-D2, BV-D6, BV-D7, BV-S2, BV-T1 (0 is valid) | `test_discount_rate_negative_subtotal_raises[*]`, `test_shipping_fee_negative_subtotal_raises[*]`, `test_order_total_negative_subtotal_raises`, `test_discount_boundaries[BV-D2, BV-D6, BV-D7]`, `test_shipping_boundaries[BV-S2]`, `test_order_total[BV-T1]` | — |
+| D1 | EP-D-V2, BV-D4, BV-D5, DT R1, R2 (DR1) | `test_discount_decision_table[R1, R2]`, `test_discount_boundaries[BV-D4, BV-D5]`, `test_order_total[BV-T3, BV-T4, BV-T6]` | DEF-01 |
+| D2 | EP-D-V1, BV-D2, BV-D3, DT R5, R6 (DR2) | `test_discount_decision_table[R5, R6]`, `test_discount_boundaries[BV-D2, BV-D3]`, `test_order_total[BV-T2]`, `test_successful_order_stores_total[premium]` | — |
+| D3 | EP-D-V3, BV-D6, DT R3, R7 (DR3) | `test_discount_decision_table[R3, R7]`, `test_discount_boundaries[BV-D6]`, `test_order_total[BV-T5, BV-T7]`, `test_successful_order_stores_total[coupon-express]` | — |
+| D4 | EP-D-V4, BV-D7, DT R4, R8 (DR4) | `test_discount_decision_table[R4, R8]`, `test_discount_boundaries[BV-D7]`, `test_order_total[BV-T1]`, `test_successful_order_stores_total[standard]` | — |
+| D5 | EP-D-V5, DT R1 vs R2, R5 vs R6 | `test_discount_decision_table[R1, R5]` (premium + coupon), compared with `[R2, R6]` | — |
+| S1 | EP-S-V1, BV-S4, BV-S5, DT R1–R4 (SR1) | `test_shipping_decision_table[R1, R2, R3, R4]`, `test_shipping_boundaries[BV-S4, BV-S5]`, `test_order_total[BV-T6, BV-T7]` | — |
+| S2 | EP-S-V2, BV-S6, DT R5, R6 (SR2) | `test_shipping_decision_table[R5, R6]`, `test_shipping_boundaries[BV-S6]`, `test_order_total[BV-T2, BV-T3, BV-T4]`, `test_successful_order_stores_total[premium]` | — |
+| S3 | EP-S-V3, BV-S7, DT R7 (SR3) | `test_shipping_decision_table[R7]`, `test_shipping_boundaries[BV-S7]`, `test_successful_order_stores_total[coupon-express]` | — |
+| S4 | EP-S-V4, BV-S2, BV-S3, DT R8 (SR4) | `test_shipping_decision_table[R8]`, `test_shipping_boundaries[BV-S2, BV-S3]`, `test_order_total[BV-T1, BV-T5]`, `test_successful_order_stores_total[standard]`, `test_standard_shipping` *(starter)* | — |
+| T1 | EP-R-V1, BV-T1 – BV-T7 | `test_order_total[*]`, `test_successful_order_stores_total[*]`, `test_minimum_unit_price_accepted` | — |
+| T2 | EP-R-V2, BV-T2, BV-T4, BV-T5 | `test_order_total[BV-T2, BV-T4, BV-T5]` | — |
+| T3 | BV-T6, BV-T7 | `test_order_total[BV-T6, BV-T7]` | — |
+| O1 | EP-O-V1, EP-O-I1, ST-07, ST-10, ST-13 | `test_duplicate_order_id_rejected_without_side_effects`, `test_invalid_transition_from_existing_order[ST-07, ST-10, ST-13]` | — |
+| O2 | EP-O-V2, EP-O-I2 | `test_unknown_sku_rejected_without_side_effects` (invalid); every successful `place` test (valid) | — |
+| O3 | EP-O-V3, EP-O-I3, BV-Q1, BV-Q2, BV-Q3, ST-02 | `test_invalid_quantity_rejected_without_side_effects[BV-Q1, BV-Q2]`, `test_valid_quantity_places_order[BV-Q3]`, `test_st02_place_invalid_from_none` | — |
+| O4 | EP-O-V4, EP-O-I5, BV-U1, BV-U2, BV-U3 | `test_invalid_unit_price_rejected_without_side_effects[BV-U1, BV-U2]`, `test_minimum_unit_price_accepted` | — |
+| O5 | EP-O-V3, EP-O-I4, EP-O-V5, BV-Q4 – BV-Q7 | `test_valid_quantity_places_order[BV-Q4, BV-Q5]`, `test_invalid_quantity_rejected_without_side_effects[BV-Q6]`, `test_order_with_zero_stock_rejected` | DEF-02 |
+| O6 | all invalid `place` partitions (EP-O-I1 – I5), ST-02, ST-07, ST-10, ST-13 | `test_invalid_quantity_rejected_without_side_effects[*]`, `test_order_with_zero_stock_rejected`, `test_invalid_unit_price_rejected_without_side_effects[*]`, `test_unknown_sku_rejected_without_side_effects`, `test_duplicate_order_id_rejected_without_side_effects`, `test_st02_place_invalid_from_none`, `test_invalid_transition_from_existing_order[ST-07, ST-10, ST-13]` | — |
+| O7 | BV-Q3, BV-Q4, BV-Q5, BV-U3, ST-01 | `test_valid_quantity_places_order[*]`, `test_minimum_unit_price_accepted`, `test_successful_order_stores_total[*]`, `test_st01_place_valid_from_none`, `test_order_reduces_stock` *(starter)* | — |
+| L1 | EP-L-V2, EP-L-I2, ST-05, ST-06, ST-09, ST-11 | `test_st05_ship_placed_order`, `test_st06_cancel_placed_order`, `test_invalid_transition_from_existing_order[ST-09, ST-11]` | DEF-03 |
+| L2 | ST-05 | `test_st05_ship_placed_order` | — |
+| L3 | ST-06, ST-12 | `test_st06_cancel_placed_order`, `test_invalid_transition_from_existing_order[ST-12]` | — |
+| L4 | EP-L-I2, ST-08, ST-09, ST-11, ST-12 | `test_invalid_transition_from_existing_order[ST-08, ST-09, ST-11, ST-12]` | DEF-03 |
+| L5 | EP-L-V1, EP-L-I1, ST-03, ST-04 | `test_unknown_order_id_raises_key_error[ST-03, ST-04]` | — |
+
+### 6.2 Completeness check
+
+- **Requirements → tests:** all 25 requirements (P1, D1–D5, S1–S4, T1–T3,
+  O1–O7, L1–L5) are traced to at least one automated test. No requirement
+  is untested.
+- **Design items → tests:** every EP partition, every BVA value (BV-D1 and
+  BV-S1 are implemented as the negative-subtotal tests, each with all four
+  flag combinations), all 8 + 8 complete decision-table rules and all 13
+  state-transition cases (ST-01 – ST-13) are implemented. EP-O-V5 and
+  EP-L-V1 are exercised by the fixtures (`Bookstore({"A": 5})` and the
+  placed order `O1`).
+- **Tests → requirements:** every one of the 74 tests (44 in
+  `test_pricing.py`, 28 in `test_orders.py`, 2 starter tests) traces back to
+  at least one requirement; each expanded test names its requirement IDs in
+  its docstring or parameter ID.
+- **Status:** on the corrected code (commit `f0531bc`) all 74 tests pass.
+  The three defects (DEF-01, DEF-02, DEF-03) were found by tests derived
+  from BVA (D1, O5) and from the state-transition table (L1, L4); see
+  `docs/defect_reports.md`.
