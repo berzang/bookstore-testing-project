@@ -18,10 +18,15 @@ therefore not used as either metric.
 |-------------|------|-------|-----------:|---------:|----------|
 | Before | original | starter suite (2 tests) | 30/50 = **60.0 %** | 11/26 = **42.3 %** | `evidence/01_baseline/` |
 | After | original | expanded suite (74 tests) | 50/50 = **100 %** | 26/26 = **100 %** | `evidence/02_original_failures/` |
-| After fixes | corrected | expanded suite | _pending_ | _pending_ | _pending_ |
+| After fixes | corrected (`f0531bc`) | expanded suite (74 tests) | 50/50 = **100 %** | 26/26 = **100 %** | `evidence/03_fixes/coverage_after_fixes.txt` |
 
 "Cover" column for reference: before 54 % = (30 + 11) / (50 + 26);
 after 100 %.
+
+The statement and branch totals (50 and 26) are identical before and after
+the fixes: each correction only changed a comparison operator
+(DEF-01, DEF-02) or a comparison value (DEF-03), so no statement or
+decision was added or removed.
 
 Branch counts per file in the baseline: `pricing.py` has 8 decisions
 (16 outcomes) and all 8 were partial (one outcome each), giving 8 covered;
@@ -69,3 +74,8 @@ line does not show a fault unless the test uses an input that makes the
 wrong comparison produce a wrong result (here, the exact boundary values
 10,000 and stock = quantity) and checks the result. Coverage measures what
 code is executed, not whether its behaviour is verified.
+
+After the three corrections, coverage is unchanged (100 % / 100 %) while
+the number of failing tests dropped from 6 to 0. The coverage figures
+could not distinguish the defective code from the corrected code; only
+the test oracles (expected values from the requirements) could.

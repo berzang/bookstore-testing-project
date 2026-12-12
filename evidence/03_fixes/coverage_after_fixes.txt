@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/berzan/bookstore_project
+plugins: cov-7.1.0
+collected 74 items
+
+tests/test_orders.py ............................                        [ 37%]
+tests/test_pricing.py ............................................       [ 97%]
+tests/test_starter.py ..                                                 [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+bookstore/__init__.py       0      0      0      0   100%
+bookstore/orders.py        27      0     10      0   100%
+bookstore/pricing.py       23      0     16      0   100%
+-------------------------------------------------------------------
+TOTAL                      50      0     26      0   100%
+============================== 74 passed in 0.15s ==============================

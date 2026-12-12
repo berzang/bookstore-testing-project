@@ -146,3 +146,27 @@ if order['status'] != 'PLACED':
 Each defect is corrected in its own Git commit. After each commit the full
 suite is run; the failing tests listed for that defect must pass, and no
 previously passing test may fail. Test assertions are not modified.
+
+## Verification
+
+| Step | Commit | Change | Result of full suite | Evidence |
+|------|--------|--------|----------------------|----------|
+| Original code | `c917f95` | — | 6 failed, 68 passed | `evidence/02_original_failures/pytest_v.txt` |
+| Fix DEF-01 | `6fd0a46` | `pricing.py:4` `>` → `>=` | 2 failed, 72 passed | `evidence/03_fixes/after_def01.txt` |
+| Fix DEF-02 | `85fca0c` | `orders.py:14` `>=` → `>` | 1 failed, 73 passed | `evidence/03_fixes/after_def02.txt` |
+| Fix DEF-03 | `f0531bc` | `orders.py:30` `== 'CANCELLED'` → `!= 'PLACED'` | 74 passed | `evidence/03_fixes/after_def03.txt` |
+
+Each fix made exactly the failing tests listed for its defect pass; no
+previously passing test failed (no regressions).
+
+DEF-03 reproduction before and after the fix (same script):
+
+```
+original code                      corrected code
+after ship  : SHIPPED stock = 3    after ship  : SHIPPED stock = 3
+                                   cancel raised ValueError: invalid transition
+after cancel: CANCELLED stock = 5  after cancel: SHIPPED stock = 3
+```
+
+Evidence: `evidence/02_original_failures/def03_reproduction.txt`,
+`evidence/03_fixes/def03_after_fix.txt`.
