@@ -1,0 +1,11 @@
+Domain: subtotal -1..30000, all 8 combinations of premium/coupon/express, functions discount_rate, shipping_fee, order_total
+M21 (candidate) bookstore/pricing.py:8 'if coupon:' -> 'if coupon or premium:': 720048 calls compared, 0 differences
+M22 (candidate) bookstore/pricing.py:20 'if express:' -> 'if express or premium:': 720048 calls compared, 0 differences
+M02 (control) bookstore/pricing.py:4 'subtotal >= 10000' -> 'subtotal > 10000': 720048 calls compared, 8 differences
+    e.g. discount_rate(10000, True, False): original 15, mutant 10
+    e.g. discount_rate(10000, True, False): original 15, mutant 10
+    e.g. discount_rate(10000, True, True): original 15, mutant 10
+M06 (control) bookstore/pricing.py:16 'subtotal >= 15000' -> 'subtotal > 15000': 720048 calls compared, 16 differences
+    e.g. shipping_fee(15000, False, False): original 0, mutant 1000
+    e.g. shipping_fee(15000, False, True): original 0, mutant 1500
+    e.g. shipping_fee(15000, False, False): original 0, mutant 1000

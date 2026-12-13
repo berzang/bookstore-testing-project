@@ -149,9 +149,16 @@ total = subtotal − ⌊subtotal × rate / 100⌋ + shipping.
 | BV-T5 | 999 | F | T | F | 49 (49.95↓) | 1,000 | 1,950 | D3, T2 |
 | BV-T6 | 15,000 | T | F | F | 2,250 | 0 | 12,750 | S1, T3 |
 | BV-T7 | 15,000 | F | T | F | 750 | 0 | 14,250 | S1, T3 |
+| BV-T8 | 14,999 | F | F | T | 0 | 1,500 | 16,499 | S3, T1 |
+| BV-T9 | 15,000 | F | F | T | 0 | 0 | 15,000 | S1, T1 |
 
 BV-T6 and BV-T7 check T3: the discounted amount is below 15,000, but
 shipping must still be free because eligibility uses the original subtotal.
+
+BV-T8 and BV-T9 were added after mutation round 2 (see
+`docs/mutation_analysis.md`): mutant M23, which ignores the express flag in
+`order_total`, was killed by only one test in `test_orders.py`, and no
+`order_total` test used express shipping.
 
 ### 3.4 Quantity versus stock (stock of SKU `A` = 5)
 
@@ -340,11 +347,11 @@ means all parameter sets of that test.
 | D3 | EP-D-V3, BV-D6, DT R3, R7 (DR3) | `test_discount_decision_table[R3, R7]`, `test_discount_boundaries[BV-D6]`, `test_order_total[BV-T5, BV-T7]`, `test_successful_order_stores_total[coupon-express]` | — |
 | D4 | EP-D-V4, BV-D7, DT R4, R8 (DR4) | `test_discount_decision_table[R4, R8]`, `test_discount_boundaries[BV-D7]`, `test_order_total[BV-T1]`, `test_successful_order_stores_total[standard]` | — |
 | D5 | EP-D-V5, DT R1 vs R2, R5 vs R6 | `test_discount_decision_table[R1, R5]` (premium + coupon), compared with `[R2, R6]` | — |
-| S1 | EP-S-V1, BV-S4, BV-S5, DT R1–R4 (SR1) | `test_shipping_decision_table[R1, R2, R3, R4]`, `test_shipping_boundaries[BV-S4, BV-S5]`, `test_order_total[BV-T6, BV-T7]` | — |
+| S1 | EP-S-V1, BV-S4, BV-S5, BV-T9, DT R1–R4 (SR1) | `test_shipping_decision_table[R1, R2, R3, R4]`, `test_shipping_boundaries[BV-S4, BV-S5]`, `test_order_total[BV-T6, BV-T7, BV-T9]` | — |
 | S2 | EP-S-V2, BV-S6, DT R5, R6 (SR2) | `test_shipping_decision_table[R5, R6]`, `test_shipping_boundaries[BV-S6]`, `test_order_total[BV-T2, BV-T3, BV-T4]`, `test_successful_order_stores_total[premium]` | — |
-| S3 | EP-S-V3, BV-S7, DT R7 (SR3) | `test_shipping_decision_table[R7]`, `test_shipping_boundaries[BV-S7]`, `test_successful_order_stores_total[coupon-express]` | — |
+| S3 | EP-S-V3, BV-S7, BV-T8, DT R7 (SR3) | `test_shipping_decision_table[R7]`, `test_shipping_boundaries[BV-S7]`, `test_order_total[BV-T8]`, `test_successful_order_stores_total[coupon-express]` | — |
 | S4 | EP-S-V4, BV-S2, BV-S3, DT R8 (SR4) | `test_shipping_decision_table[R8]`, `test_shipping_boundaries[BV-S2, BV-S3]`, `test_order_total[BV-T1, BV-T5]`, `test_successful_order_stores_total[standard]`, `test_standard_shipping` *(starter)* | — |
-| T1 | EP-R-V1, BV-T1 – BV-T7 | `test_order_total[*]`, `test_successful_order_stores_total[*]`, `test_minimum_unit_price_accepted` | — |
+| T1 | EP-R-V1, BV-T1 – BV-T9 | `test_order_total[*]`, `test_successful_order_stores_total[*]`, `test_minimum_unit_price_accepted` | — |
 | T2 | EP-R-V2, BV-T2, BV-T4, BV-T5 | `test_order_total[BV-T2, BV-T4, BV-T5]` | — |
 | T3 | BV-T6, BV-T7 | `test_order_total[BV-T6, BV-T7]` | — |
 | O1 | EP-O-V1, EP-O-I1, ST-07, ST-10, ST-13 | `test_duplicate_order_id_rejected_without_side_effects`, `test_invalid_transition_from_existing_order[ST-07, ST-10, ST-13]` | — |
@@ -371,11 +378,12 @@ means all parameter sets of that test.
   state-transition cases (ST-01 – ST-13) are implemented. EP-O-V5 and
   EP-L-V1 are exercised by the fixtures (`Bookstore({"A": 5})` and the
   placed order `O1`).
-- **Tests → requirements:** every one of the 74 tests (44 in
+- **Tests → requirements:** every one of the 76 tests (46 in
   `test_pricing.py`, 28 in `test_orders.py`, 2 starter tests) traces back to
   at least one requirement; each expanded test names its requirement IDs in
   its docstring or parameter ID.
-- **Status:** on the corrected code (commit `f0531bc`) all 74 tests pass.
+- **Status:** on the corrected code all 76 tests pass (74 at commit
+  `f0531bc`; BV-T8 and BV-T9 were added after mutation round 2).
   The three defects (DEF-01, DEF-02, DEF-03) were found by tests derived
   from BVA (D1, O5) and from the state-transition table (L1, L4); see
   `docs/defect_reports.md`.

@@ -1,0 +1,133 @@
+M20 bookstore/orders.py:32
+- self.stock[order['sku']] += order['quantity']
++ self.stock[order['sku']] -= order['quantity']
+
+....................F....FFF............................................ [ 97%]
+..                                                                       [100%]
+=================================== FAILURES ===================================
+________________________ test_st06_cancel_placed_order _________________________
+
+placed = <bookstore.orders.Bookstore object at 0x7f8fba160c50>
+
+    def test_st06_cancel_placed_order(placed):
+        """ST-06: L1, L3"""
+        placed.cancel("O1")
+        assert placed.orders["O1"]["status"] == "CANCELLED"
+>       assert placed.stock["A"] == 5
+E       assert 1 == 5
+
+tests/test_orders.py:167: AssertionError
+______________ test_invalid_transition_from_existing_order[ST-11] ______________
+
+placed = <bookstore.orders.Bookstore object at 0x7f8fba162c90>
+setup_event = 'cancel', event = 'ship', expected_state = 'CANCELLED'
+expected_stock = 5
+
+    @pytest.mark.parametrize(
+        "setup_event, event, expected_state, expected_stock",
+        [
+            pytest.param(None, "place", "PLACED", 3, id="ST-07"),
+            pytest.param("ship", "ship", "SHIPPED", 3, id="ST-08"),
+            pytest.param("ship", "cancel", "SHIPPED", 3, id="ST-09"),
+            pytest.param("ship", "place", "SHIPPED", 3, id="ST-10"),
+            pytest.param("cancel", "ship", "CANCELLED", 5, id="ST-11"),
+            pytest.param("cancel", "cancel", "CANCELLED", 5, id="ST-12"),
+            pytest.param("cancel", "place", "CANCELLED", 5, id="ST-13"),
+        ],
+    )
+    def test_invalid_transition_from_existing_order(placed, setup_event, event,
+                                                    expected_state, expected_stock):
+        """L1, L3, L4, O1, O6"""
+        if setup_event is not None:
+            getattr(placed, setup_event)("O1")
+        before = snapshot(placed)
+    
+        with pytest.raises(ValueError):
+            if event == "place":
+                placed.place("O1", "A", 1, 1_000)
+            else:
+                getattr(placed, event)("O1")
+    
+        assert placed.orders["O1"]["status"] == expected_state
+>       assert placed.stock["A"] == expected_stock
+E       assert 1 == 5
+
+tests/test_orders.py:196: AssertionError
+______________ test_invalid_transition_from_existing_order[ST-12] ______________
+
+placed = <bookstore.orders.Bookstore object at 0x7f8fba1630e0>
+setup_event = 'cancel', event = 'cancel', expected_state = 'CANCELLED'
+expected_stock = 5
+
+    @pytest.mark.parametrize(
+        "setup_event, event, expected_state, expected_stock",
+        [
+            pytest.param(None, "place", "PLACED", 3, id="ST-07"),
+            pytest.param("ship", "ship", "SHIPPED", 3, id="ST-08"),
+            pytest.param("ship", "cancel", "SHIPPED", 3, id="ST-09"),
+            pytest.param("ship", "place", "SHIPPED", 3, id="ST-10"),
+            pytest.param("cancel", "ship", "CANCELLED", 5, id="ST-11"),
+            pytest.param("cancel", "cancel", "CANCELLED", 5, id="ST-12"),
+            pytest.param("cancel", "place", "CANCELLED", 5, id="ST-13"),
+        ],
+    )
+    def test_invalid_transition_from_existing_order(placed, setup_event, event,
+                                                    expected_state, expected_stock):
+        """L1, L3, L4, O1, O6"""
+        if setup_event is not None:
+            getattr(placed, setup_event)("O1")
+        before = snapshot(placed)
+    
+        with pytest.raises(ValueError):
+            if event == "place":
+                placed.place("O1", "A", 1, 1_000)
+            else:
+                getattr(placed, event)("O1")
+    
+        assert placed.orders["O1"]["status"] == expected_state
+>       assert placed.stock["A"] == expected_stock
+E       assert 1 == 5
+
+tests/test_orders.py:196: AssertionError
+______________ test_invalid_transition_from_existing_order[ST-13] ______________
+
+placed = <bookstore.orders.Bookstore object at 0x7f8fba163950>
+setup_event = 'cancel', event = 'place', expected_state = 'CANCELLED'
+expected_stock = 5
+
+    @pytest.mark.parametrize(
+        "setup_event, event, expected_state, expected_stock",
+        [
+            pytest.param(None, "place", "PLACED", 3, id="ST-07"),
+            pytest.param("ship", "ship", "SHIPPED", 3, id="ST-08"),
+            pytest.param("ship", "cancel", "SHIPPED", 3, id="ST-09"),
+            pytest.param("ship", "place", "SHIPPED", 3, id="ST-10"),
+            pytest.param("cancel", "ship", "CANCELLED", 5, id="ST-11"),
+            pytest.param("cancel", "cancel", "CANCELLED", 5, id="ST-12"),
+            pytest.param("cancel", "place", "CANCELLED", 5, id="ST-13"),
+        ],
+    )
+    def test_invalid_transition_from_existing_order(placed, setup_event, event,
+                                                    expected_state, expected_stock):
+        """L1, L3, L4, O1, O6"""
+        if setup_event is not None:
+            getattr(placed, setup_event)("O1")
+        before = snapshot(placed)
+    
+        with pytest.raises(ValueError):
+            if event == "place":
+                placed.place("O1", "A", 1, 1_000)
+            else:
+                getattr(placed, event)("O1")
+    
+        assert placed.orders["O1"]["status"] == expected_state
+>       assert placed.stock["A"] == expected_stock
+E       assert 1 == 5
+
+tests/test_orders.py:196: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_st06_cancel_placed_order - assert 1 == 5
+FAILED tests/test_orders.py::test_invalid_transition_from_existing_order[ST-11]
+FAILED tests/test_orders.py::test_invalid_transition_from_existing_order[ST-12]
+FAILED tests/test_orders.py::test_invalid_transition_from_existing_order[ST-13]
+4 failed, 70 passed in 0.11s

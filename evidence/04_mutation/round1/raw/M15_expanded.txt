@@ -1,0 +1,29 @@
+M15 bookstore/orders.py:12
+- if sku not in self.stock or quantity <= 0 or unit_price <= 0:
++ if sku not in self.stock or quantity <= 0 or unit_price < 0:
+
+........F............................................................... [ 97%]
+..                                                                       [100%]
+=================================== FAILURES ===================================
+_________ test_invalid_unit_price_rejected_without_side_effects[BV-U2] _________
+
+shop = <bookstore.orders.Bookstore object at 0x7f9f9aff4560>, unit_price = 0
+
+    @pytest.mark.parametrize(
+        "unit_price",
+        [
+            pytest.param(-1, id="BV-U1"),
+            pytest.param(0, id="BV-U2"),
+        ],
+    )
+    def test_invalid_unit_price_rejected_without_side_effects(shop, unit_price):
+        """O4, O6"""
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_orders.py:75: Failed
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_invalid_unit_price_rejected_without_side_effects[BV-U2]
+1 failed, 73 passed in 0.15s

@@ -1,0 +1,219 @@
+M11 bookstore/pricing.py:27
+- return subtotal - discount + shipping_fee(subtotal, premium, express)
++ return subtotal + discount + shipping_fee(subtotal, premium, express)
+
+.............FF...................................................FFFFFF [ 94%]
+....                                                                     [100%]
+=================================== FAILURES ===================================
+_________________ test_successful_order_stores_total[premium] __________________
+
+shop = <bookstore.orders.Bookstore object at 0x7f2afdda8830>, quantity = 2
+unit_price = 2000, premium = True, coupon = False, express = False
+expected_total = 4100
+
+    @pytest.mark.parametrize(
+        "quantity, unit_price, premium, coupon, express, expected_total",
+        [
+            pytest.param(2, 1_000, False, False, False, 3_000, id="standard"),
+            pytest.param(2, 2_000, True, False, False, 4_100, id="premium"),
+            pytest.param(1, 3_000, False, True, True, 4_350, id="coupon-express"),
+        ],
+    )
+    def test_successful_order_stores_total(shop, quantity, unit_price, premium,
+                                           coupon, express, expected_total):
+        """O7"""
+        total = shop.place("O1", "A", quantity, unit_price,
+                           premium=premium, coupon=coupon, express=express)
+>       assert total == expected_total
+E       assert 4900 == 4100
+
+tests/test_orders.py:117: AssertionError
+______________ test_successful_order_stores_total[coupon-express] ______________
+
+shop = <bookstore.orders.Bookstore object at 0x7f2afdda8860>, quantity = 1
+unit_price = 3000, premium = False, coupon = True, express = True
+expected_total = 4350
+
+    @pytest.mark.parametrize(
+        "quantity, unit_price, premium, coupon, express, expected_total",
+        [
+            pytest.param(2, 1_000, False, False, False, 3_000, id="standard"),
+            pytest.param(2, 2_000, True, False, False, 4_100, id="premium"),
+            pytest.param(1, 3_000, False, True, True, 4_350, id="coupon-express"),
+        ],
+    )
+    def test_successful_order_stores_total(shop, quantity, unit_price, premium,
+                                           coupon, express, expected_total):
+        """O7"""
+        total = shop.place("O1", "A", quantity, unit_price,
+                           premium=premium, coupon=coupon, express=express)
+>       assert total == expected_total
+E       assert 4650 == 4350
+
+tests/test_orders.py:117: AssertionError
+___________________________ test_order_total[BV-T2] ____________________________
+
+subtotal = 9999, premium = True, coupon = False, express = False
+expected_total = 9500
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, express, expected_total",
+        [
+            pytest.param(0, False, False, False, 1_000, id="BV-T1"),
+            pytest.param(9_999, True, False, False, 9_500, id="BV-T2"),
+            pytest.param(10_000, True, False, False, 9_000, id="BV-T3"),
+            pytest.param(10_001, True, False, False, 9_001, id="BV-T4"),
+            pytest.param(999, False, True, False, 1_950, id="BV-T5"),
+            pytest.param(15_000, True, False, False, 12_750, id="BV-T6"),
+            pytest.param(15_000, False, True, False, 14_250, id="BV-T7"),
+            pytest.param(14_999, False, False, True, 16_499, id="BV-T8"),
+            pytest.param(15_000, False, False, True, 15_000, id="BV-T9"),
+        ],
+    )
+    def test_order_total(subtotal, premium, coupon, express, expected_total):
+        """T1-T3"""
+>       assert order_total(subtotal, premium, coupon, express) == expected_total
+E       assert 11498 == 9500
+E        +  where 11498 = order_total(9999, True, False, False)
+
+tests/test_pricing.py:119: AssertionError
+___________________________ test_order_total[BV-T3] ____________________________
+
+subtotal = 10000, premium = True, coupon = False, express = False
+expected_total = 9000
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, express, expected_total",
+        [
+            pytest.param(0, False, False, False, 1_000, id="BV-T1"),
+            pytest.param(9_999, True, False, False, 9_500, id="BV-T2"),
+            pytest.param(10_000, True, False, False, 9_000, id="BV-T3"),
+            pytest.param(10_001, True, False, False, 9_001, id="BV-T4"),
+            pytest.param(999, False, True, False, 1_950, id="BV-T5"),
+            pytest.param(15_000, True, False, False, 12_750, id="BV-T6"),
+            pytest.param(15_000, False, True, False, 14_250, id="BV-T7"),
+            pytest.param(14_999, False, False, True, 16_499, id="BV-T8"),
+            pytest.param(15_000, False, False, True, 15_000, id="BV-T9"),
+        ],
+    )
+    def test_order_total(subtotal, premium, coupon, express, expected_total):
+        """T1-T3"""
+>       assert order_total(subtotal, premium, coupon, express) == expected_total
+E       assert 12000 == 9000
+E        +  where 12000 = order_total(10000, True, False, False)
+
+tests/test_pricing.py:119: AssertionError
+___________________________ test_order_total[BV-T4] ____________________________
+
+subtotal = 10001, premium = True, coupon = False, express = False
+expected_total = 9001
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, express, expected_total",
+        [
+            pytest.param(0, False, False, False, 1_000, id="BV-T1"),
+            pytest.param(9_999, True, False, False, 9_500, id="BV-T2"),
+            pytest.param(10_000, True, False, False, 9_000, id="BV-T3"),
+            pytest.param(10_001, True, False, False, 9_001, id="BV-T4"),
+            pytest.param(999, False, True, False, 1_950, id="BV-T5"),
+            pytest.param(15_000, True, False, False, 12_750, id="BV-T6"),
+            pytest.param(15_000, False, True, False, 14_250, id="BV-T7"),
+            pytest.param(14_999, False, False, True, 16_499, id="BV-T8"),
+            pytest.param(15_000, False, False, True, 15_000, id="BV-T9"),
+        ],
+    )
+    def test_order_total(subtotal, premium, coupon, express, expected_total):
+        """T1-T3"""
+>       assert order_total(subtotal, premium, coupon, express) == expected_total
+E       assert 12001 == 9001
+E        +  where 12001 = order_total(10001, True, False, False)
+
+tests/test_pricing.py:119: AssertionError
+___________________________ test_order_total[BV-T5] ____________________________
+
+subtotal = 999, premium = False, coupon = True, express = False
+expected_total = 1950
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, express, expected_total",
+        [
+            pytest.param(0, False, False, False, 1_000, id="BV-T1"),
+            pytest.param(9_999, True, False, False, 9_500, id="BV-T2"),
+            pytest.param(10_000, True, False, False, 9_000, id="BV-T3"),
+            pytest.param(10_001, True, False, False, 9_001, id="BV-T4"),
+            pytest.param(999, False, True, False, 1_950, id="BV-T5"),
+            pytest.param(15_000, True, False, False, 12_750, id="BV-T6"),
+            pytest.param(15_000, False, True, False, 14_250, id="BV-T7"),
+            pytest.param(14_999, False, False, True, 16_499, id="BV-T8"),
+            pytest.param(15_000, False, False, True, 15_000, id="BV-T9"),
+        ],
+    )
+    def test_order_total(subtotal, premium, coupon, express, expected_total):
+        """T1-T3"""
+>       assert order_total(subtotal, premium, coupon, express) == expected_total
+E       assert 2048 == 1950
+E        +  where 2048 = order_total(999, False, True, False)
+
+tests/test_pricing.py:119: AssertionError
+___________________________ test_order_total[BV-T6] ____________________________
+
+subtotal = 15000, premium = True, coupon = False, express = False
+expected_total = 12750
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, express, expected_total",
+        [
+            pytest.param(0, False, False, False, 1_000, id="BV-T1"),
+            pytest.param(9_999, True, False, False, 9_500, id="BV-T2"),
+            pytest.param(10_000, True, False, False, 9_000, id="BV-T3"),
+            pytest.param(10_001, True, False, False, 9_001, id="BV-T4"),
+            pytest.param(999, False, True, False, 1_950, id="BV-T5"),
+            pytest.param(15_000, True, False, False, 12_750, id="BV-T6"),
+            pytest.param(15_000, False, True, False, 14_250, id="BV-T7"),
+            pytest.param(14_999, False, False, True, 16_499, id="BV-T8"),
+            pytest.param(15_000, False, False, True, 15_000, id="BV-T9"),
+        ],
+    )
+    def test_order_total(subtotal, premium, coupon, express, expected_total):
+        """T1-T3"""
+>       assert order_total(subtotal, premium, coupon, express) == expected_total
+E       assert 17250 == 12750
+E        +  where 17250 = order_total(15000, True, False, False)
+
+tests/test_pricing.py:119: AssertionError
+___________________________ test_order_total[BV-T7] ____________________________
+
+subtotal = 15000, premium = False, coupon = True, express = False
+expected_total = 14250
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, express, expected_total",
+        [
+            pytest.param(0, False, False, False, 1_000, id="BV-T1"),
+            pytest.param(9_999, True, False, False, 9_500, id="BV-T2"),
+            pytest.param(10_000, True, False, False, 9_000, id="BV-T3"),
+            pytest.param(10_001, True, False, False, 9_001, id="BV-T4"),
+            pytest.param(999, False, True, False, 1_950, id="BV-T5"),
+            pytest.param(15_000, True, False, False, 12_750, id="BV-T6"),
+            pytest.param(15_000, False, True, False, 14_250, id="BV-T7"),
+            pytest.param(14_999, False, False, True, 16_499, id="BV-T8"),
+            pytest.param(15_000, False, False, True, 15_000, id="BV-T9"),
+        ],
+    )
+    def test_order_total(subtotal, premium, coupon, express, expected_total):
+        """T1-T3"""
+>       assert order_total(subtotal, premium, coupon, express) == expected_total
+E       assert 15750 == 14250
+E        +  where 15750 = order_total(15000, False, True, False)
+
+tests/test_pricing.py:119: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_successful_order_stores_total[premium] - as...
+FAILED tests/test_orders.py::test_successful_order_stores_total[coupon-express]
+FAILED tests/test_pricing.py::test_order_total[BV-T2] - assert 11498 == 9500
+FAILED tests/test_pricing.py::test_order_total[BV-T3] - assert 12000 == 9000
+FAILED tests/test_pricing.py::test_order_total[BV-T4] - assert 12001 == 9001
+FAILED tests/test_pricing.py::test_order_total[BV-T5] - assert 2048 == 1950
+FAILED tests/test_pricing.py::test_order_total[BV-T6] - assert 17250 == 12750
+FAILED tests/test_pricing.py::test_order_total[BV-T7] - assert 15750 == 14250
+8 failed, 68 passed in 0.13s

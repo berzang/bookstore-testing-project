@@ -110,6 +110,8 @@ def test_shipping_boundaries(subtotal, premium, express, expected_fee):
         pytest.param(999, False, True, False, 1_950, id="BV-T5"),
         pytest.param(15_000, True, False, False, 12_750, id="BV-T6"),
         pytest.param(15_000, False, True, False, 14_250, id="BV-T7"),
+        pytest.param(14_999, False, False, True, 16_499, id="BV-T8"),
+        pytest.param(15_000, False, False, True, 15_000, id="BV-T9"),
     ],
 )
 def test_order_total(subtotal, premium, coupon, express, expected_total):

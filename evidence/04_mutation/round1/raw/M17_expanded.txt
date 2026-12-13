@@ -1,0 +1,484 @@
+M17 bookstore/orders.py:17
+- self.stock[sku] -= quantity
++ self.stock[sku] += quantity
+
+...FFF...F..FFFF...FFFFFFFFF............................................ [ 97%]
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+___________________ test_valid_quantity_places_order[BV-Q3] ____________________
+
+shop = <bookstore.orders.Bookstore object at 0x7f8daa0501a0>, quantity = 1
+stock_after = 4
+
+    @pytest.mark.parametrize(
+        "quantity, stock_after",
+        [
+            pytest.param(1, 4, id="BV-Q3"),
+            pytest.param(4, 1, id="BV-Q4"),
+            pytest.param(5, 0, id="BV-Q5"),
+        ],
+    )
+    def test_valid_quantity_places_order(shop, quantity, stock_after):
+        """O3, O5, O7"""
+        shop.place("O1", "A", quantity, 1_000)
+>       assert shop.stock["A"] == stock_after
+E       assert 6 == 4
+
+tests/test_orders.py:51: AssertionError
+___________________ test_valid_quantity_places_order[BV-Q4] ____________________
+
+shop = <bookstore.orders.Bookstore object at 0x7f8daa051a30>, quantity = 4
+stock_after = 1
+
+    @pytest.mark.parametrize(
+        "quantity, stock_after",
+        [
+            pytest.param(1, 4, id="BV-Q3"),
+            pytest.param(4, 1, id="BV-Q4"),
+            pytest.param(5, 0, id="BV-Q5"),
+        ],
+    )
+    def test_valid_quantity_places_order(shop, quantity, stock_after):
+        """O3, O5, O7"""
+        shop.place("O1", "A", quantity, 1_000)
+>       assert shop.stock["A"] == stock_after
+E       assert 9 == 1
+
+tests/test_orders.py:51: AssertionError
+___________________ test_valid_quantity_places_order[BV-Q5] ____________________
+
+shop = <bookstore.orders.Bookstore object at 0x7f8daa052d50>, quantity = 5
+stock_after = 0
+
+    @pytest.mark.parametrize(
+        "quantity, stock_after",
+        [
+            pytest.param(1, 4, id="BV-Q3"),
+            pytest.param(4, 1, id="BV-Q4"),
+            pytest.param(5, 0, id="BV-Q5"),
+        ],
+    )
+    def test_valid_quantity_places_order(shop, quantity, stock_after):
+        """O3, O5, O7"""
+        shop.place("O1", "A", quantity, 1_000)
+>       assert shop.stock["A"] == stock_after
+E       assert 10 == 0
+
+tests/test_orders.py:51: AssertionError
+_______________________ test_minimum_unit_price_accepted _______________________
+
+shop = <bookstore.orders.Bookstore object at 0x7f8daa053aa0>
+
+    def test_minimum_unit_price_accepted(shop):
+        """BV-U3: O4, O7"""
+        total = shop.place("O1", "A", 1, 1)
+        assert total == 1_001
+        assert shop.orders["O1"]["total"] == 1_001
+>       assert shop.stock["A"] == 4
+E       assert 6 == 4
+
+tests/test_orders.py:85: AssertionError
+_________________ test_successful_order_stores_total[standard] _________________
+
+shop = <bookstore.orders.Bookstore object at 0x7f8daa0519a0>, quantity = 2
+unit_price = 1000, premium = False, coupon = False, express = False
+expected_total = 3000
+
+    @pytest.mark.parametrize(
+        "quantity, unit_price, premium, coupon, express, expected_total",
+        [
+            pytest.param(2, 1_000, False, False, False, 3_000, id="standard"),
+            pytest.param(2, 2_000, True, False, False, 4_100, id="premium"),
+            pytest.param(1, 3_000, False, True, True, 4_350, id="coupon-express"),
+        ],
+    )
+    def test_successful_order_stores_total(shop, quantity, unit_price, premium,
+                                           coupon, express, expected_total):
+        """O7"""
+        total = shop.place("O1", "A", quantity, unit_price,
+                           premium=premium, coupon=coupon, express=express)
+        assert total == expected_total
+        order = shop.orders["O1"]
+        assert order["total"] == expected_total
+        assert order["sku"] == "A"
+        assert order["quantity"] == quantity
+        assert order["status"] == "PLACED"
+>       assert shop.stock["A"] == 5 - quantity
+E       assert 7 == (5 - 2)
+
+tests/test_orders.py:123: AssertionError
+_________________ test_successful_order_stores_total[premium] __________________
+
+shop = <bookstore.orders.Bookstore object at 0x7f8daa051c40>, quantity = 2
+unit_price = 2000, premium = True, coupon = False, express = False
+expected_total = 4100
+
+    @pytest.mark.parametrize(
+        "quantity, unit_price, premium, coupon, express, expected_total",
+        [
+            pytest.param(2, 1_000, False, False, False, 3_000, id="standard"),
+            pytest.param(2, 2_000, True, False, False, 4_100, id="premium"),
+            pytest.param(1, 3_000, False, True, True, 4_350, id="coupon-express"),
+        ],
+    )
+    def test_successful_order_stores_total(shop, quantity, unit_price, premium,
+                                           coupon, express, expected_total):
+        """O7"""
+        total = shop.place("O1", "A", quantity, unit_price,
+                           premium=premium, coupon=coupon, express=express)
+        assert total == expected_total
+        order = shop.orders["O1"]
+        assert order["total"] == expected_total
+        assert order["sku"] == "A"
+        assert order["quantity"] == quantity
+        assert order["status"] == "PLACED"
+>       assert shop.stock["A"] == 5 - quantity
+E       assert 7 == (5 - 2)
+
+tests/test_orders.py:123: AssertionError
+______________ test_successful_order_stores_total[coupon-express] ______________
+
+shop = <bookstore.orders.Bookstore object at 0x7f8daa0527b0>, quantity = 1
+unit_price = 3000, premium = False, coupon = True, express = True
+expected_total = 4350
+
+    @pytest.mark.parametrize(
+        "quantity, unit_price, premium, coupon, express, expected_total",
+        [
+            pytest.param(2, 1_000, False, False, False, 3_000, id="standard"),
+            pytest.param(2, 2_000, True, False, False, 4_100, id="premium"),
+            pytest.param(1, 3_000, False, True, True, 4_350, id="coupon-express"),
+        ],
+    )
+    def test_successful_order_stores_total(shop, quantity, unit_price, premium,
+                                           coupon, express, expected_total):
+        """O7"""
+        total = shop.place("O1", "A", quantity, unit_price,
+                           premium=premium, coupon=coupon, express=express)
+        assert total == expected_total
+        order = shop.orders["O1"]
+        assert order["total"] == expected_total
+        assert order["sku"] == "A"
+        assert order["quantity"] == quantity
+        assert order["status"] == "PLACED"
+>       assert shop.stock["A"] == 5 - quantity
+E       assert 6 == (5 - 1)
+
+tests/test_orders.py:123: AssertionError
+_______________________ test_st01_place_valid_from_none ________________________
+
+shop = <bookstore.orders.Bookstore object at 0x7f8daa0c0a40>
+
+    def test_st01_place_valid_from_none(shop):
+        """ST-01: O7"""
+        shop.place("O1", "A", 2, 1_000)
+        assert shop.orders["O1"]["status"] == "PLACED"
+>       assert shop.stock["A"] == 3
+E       assert 7 == 3
+
+tests/test_orders.py:130: AssertionError
+_________________________ test_st05_ship_placed_order __________________________
+
+placed = <bookstore.orders.Bookstore object at 0x7f8daa0c2ba0>
+
+    def test_st05_ship_placed_order(placed):
+        """ST-05: L1, L2"""
+        placed.ship("O1")
+        assert placed.orders["O1"]["status"] == "SHIPPED"
+>       assert placed.stock["A"] == 3
+E       assert 7 == 3
+
+tests/test_orders.py:160: AssertionError
+________________________ test_st06_cancel_placed_order _________________________
+
+placed = <bookstore.orders.Bookstore object at 0x7f8daa0c24b0>
+
+    def test_st06_cancel_placed_order(placed):
+        """ST-06: L1, L3"""
+        placed.cancel("O1")
+        assert placed.orders["O1"]["status"] == "CANCELLED"
+>       assert placed.stock["A"] == 5
+E       assert 9 == 5
+
+tests/test_orders.py:167: AssertionError
+______________ test_invalid_transition_from_existing_order[ST-07] ______________
+
+placed = <bookstore.orders.Bookstore object at 0x7f8daa0c2c90>
+setup_event = None, event = 'place', expected_state = 'PLACED'
+expected_stock = 3
+
+    @pytest.mark.parametrize(
+        "setup_event, event, expected_state, expected_stock",
+        [
+            pytest.param(None, "place", "PLACED", 3, id="ST-07"),
+            pytest.param("ship", "ship", "SHIPPED", 3, id="ST-08"),
+            pytest.param("ship", "cancel", "SHIPPED", 3, id="ST-09"),
+            pytest.param("ship", "place", "SHIPPED", 3, id="ST-10"),
+            pytest.param("cancel", "ship", "CANCELLED", 5, id="ST-11"),
+            pytest.param("cancel", "cancel", "CANCELLED", 5, id="ST-12"),
+            pytest.param("cancel", "place", "CANCELLED", 5, id="ST-13"),
+        ],
+    )
+    def test_invalid_transition_from_existing_order(placed, setup_event, event,
+                                                    expected_state, expected_stock):
+        """L1, L3, L4, O1, O6"""
+        if setup_event is not None:
+            getattr(placed, setup_event)("O1")
+        before = snapshot(placed)
+    
+        with pytest.raises(ValueError):
+            if event == "place":
+                placed.place("O1", "A", 1, 1_000)
+            else:
+                getattr(placed, event)("O1")
+    
+        assert placed.orders["O1"]["status"] == expected_state
+>       assert placed.stock["A"] == expected_stock
+E       assert 7 == 3
+
+tests/test_orders.py:196: AssertionError
+______________ test_invalid_transition_from_existing_order[ST-08] ______________
+
+placed = <bookstore.orders.Bookstore object at 0x7f8daa2f2210>
+setup_event = 'ship', event = 'ship', expected_state = 'SHIPPED'
+expected_stock = 3
+
+    @pytest.mark.parametrize(
+        "setup_event, event, expected_state, expected_stock",
+        [
+            pytest.param(None, "place", "PLACED", 3, id="ST-07"),
+            pytest.param("ship", "ship", "SHIPPED", 3, id="ST-08"),
+            pytest.param("ship", "cancel", "SHIPPED", 3, id="ST-09"),
+            pytest.param("ship", "place", "SHIPPED", 3, id="ST-10"),
+            pytest.param("cancel", "ship", "CANCELLED", 5, id="ST-11"),
+            pytest.param("cancel", "cancel", "CANCELLED", 5, id="ST-12"),
+            pytest.param("cancel", "place", "CANCELLED", 5, id="ST-13"),
+        ],
+    )
+    def test_invalid_transition_from_existing_order(placed, setup_event, event,
+                                                    expected_state, expected_stock):
+        """L1, L3, L4, O1, O6"""
+        if setup_event is not None:
+            getattr(placed, setup_event)("O1")
+        before = snapshot(placed)
+    
+        with pytest.raises(ValueError):
+            if event == "place":
+                placed.place("O1", "A", 1, 1_000)
+            else:
+                getattr(placed, event)("O1")
+    
+        assert placed.orders["O1"]["status"] == expected_state
+>       assert placed.stock["A"] == expected_stock
+E       assert 7 == 3
+
+tests/test_orders.py:196: AssertionError
+______________ test_invalid_transition_from_existing_order[ST-09] ______________
+
+placed = <bookstore.orders.Bookstore object at 0x7f8daa051310>
+setup_event = 'ship', event = 'cancel', expected_state = 'SHIPPED'
+expected_stock = 3
+
+    @pytest.mark.parametrize(
+        "setup_event, event, expected_state, expected_stock",
+        [
+            pytest.param(None, "place", "PLACED", 3, id="ST-07"),
+            pytest.param("ship", "ship", "SHIPPED", 3, id="ST-08"),
+            pytest.param("ship", "cancel", "SHIPPED", 3, id="ST-09"),
+            pytest.param("ship", "place", "SHIPPED", 3, id="ST-10"),
+            pytest.param("cancel", "ship", "CANCELLED", 5, id="ST-11"),
+            pytest.param("cancel", "cancel", "CANCELLED", 5, id="ST-12"),
+            pytest.param("cancel", "place", "CANCELLED", 5, id="ST-13"),
+        ],
+    )
+    def test_invalid_transition_from_existing_order(placed, setup_event, event,
+                                                    expected_state, expected_stock):
+        """L1, L3, L4, O1, O6"""
+        if setup_event is not None:
+            getattr(placed, setup_event)("O1")
+        before = snapshot(placed)
+    
+        with pytest.raises(ValueError):
+            if event == "place":
+                placed.place("O1", "A", 1, 1_000)
+            else:
+                getattr(placed, event)("O1")
+    
+        assert placed.orders["O1"]["status"] == expected_state
+>       assert placed.stock["A"] == expected_stock
+E       assert 7 == 3
+
+tests/test_orders.py:196: AssertionError
+______________ test_invalid_transition_from_existing_order[ST-10] ______________
+
+placed = <bookstore.orders.Bookstore object at 0x7f8daa053590>
+setup_event = 'ship', event = 'place', expected_state = 'SHIPPED'
+expected_stock = 3
+
+    @pytest.mark.parametrize(
+        "setup_event, event, expected_state, expected_stock",
+        [
+            pytest.param(None, "place", "PLACED", 3, id="ST-07"),
+            pytest.param("ship", "ship", "SHIPPED", 3, id="ST-08"),
+            pytest.param("ship", "cancel", "SHIPPED", 3, id="ST-09"),
+            pytest.param("ship", "place", "SHIPPED", 3, id="ST-10"),
+            pytest.param("cancel", "ship", "CANCELLED", 5, id="ST-11"),
+            pytest.param("cancel", "cancel", "CANCELLED", 5, id="ST-12"),
+            pytest.param("cancel", "place", "CANCELLED", 5, id="ST-13"),
+        ],
+    )
+    def test_invalid_transition_from_existing_order(placed, setup_event, event,
+                                                    expected_state, expected_stock):
+        """L1, L3, L4, O1, O6"""
+        if setup_event is not None:
+            getattr(placed, setup_event)("O1")
+        before = snapshot(placed)
+    
+        with pytest.raises(ValueError):
+            if event == "place":
+                placed.place("O1", "A", 1, 1_000)
+            else:
+                getattr(placed, event)("O1")
+    
+        assert placed.orders["O1"]["status"] == expected_state
+>       assert placed.stock["A"] == expected_stock
+E       assert 7 == 3
+
+tests/test_orders.py:196: AssertionError
+______________ test_invalid_transition_from_existing_order[ST-11] ______________
+
+placed = <bookstore.orders.Bookstore object at 0x7f8daa0523f0>
+setup_event = 'cancel', event = 'ship', expected_state = 'CANCELLED'
+expected_stock = 5
+
+    @pytest.mark.parametrize(
+        "setup_event, event, expected_state, expected_stock",
+        [
+            pytest.param(None, "place", "PLACED", 3, id="ST-07"),
+            pytest.param("ship", "ship", "SHIPPED", 3, id="ST-08"),
+            pytest.param("ship", "cancel", "SHIPPED", 3, id="ST-09"),
+            pytest.param("ship", "place", "SHIPPED", 3, id="ST-10"),
+            pytest.param("cancel", "ship", "CANCELLED", 5, id="ST-11"),
+            pytest.param("cancel", "cancel", "CANCELLED", 5, id="ST-12"),
+            pytest.param("cancel", "place", "CANCELLED", 5, id="ST-13"),
+        ],
+    )
+    def test_invalid_transition_from_existing_order(placed, setup_event, event,
+                                                    expected_state, expected_stock):
+        """L1, L3, L4, O1, O6"""
+        if setup_event is not None:
+            getattr(placed, setup_event)("O1")
+        before = snapshot(placed)
+    
+        with pytest.raises(ValueError):
+            if event == "place":
+                placed.place("O1", "A", 1, 1_000)
+            else:
+                getattr(placed, event)("O1")
+    
+        assert placed.orders["O1"]["status"] == expected_state
+>       assert placed.stock["A"] == expected_stock
+E       assert 9 == 5
+
+tests/test_orders.py:196: AssertionError
+______________ test_invalid_transition_from_existing_order[ST-12] ______________
+
+placed = <bookstore.orders.Bookstore object at 0x7f8daa0504a0>
+setup_event = 'cancel', event = 'cancel', expected_state = 'CANCELLED'
+expected_stock = 5
+
+    @pytest.mark.parametrize(
+        "setup_event, event, expected_state, expected_stock",
+        [
+            pytest.param(None, "place", "PLACED", 3, id="ST-07"),
+            pytest.param("ship", "ship", "SHIPPED", 3, id="ST-08"),
+            pytest.param("ship", "cancel", "SHIPPED", 3, id="ST-09"),
+            pytest.param("ship", "place", "SHIPPED", 3, id="ST-10"),
+            pytest.param("cancel", "ship", "CANCELLED", 5, id="ST-11"),
+            pytest.param("cancel", "cancel", "CANCELLED", 5, id="ST-12"),
+            pytest.param("cancel", "place", "CANCELLED", 5, id="ST-13"),
+        ],
+    )
+    def test_invalid_transition_from_existing_order(placed, setup_event, event,
+                                                    expected_state, expected_stock):
+        """L1, L3, L4, O1, O6"""
+        if setup_event is not None:
+            getattr(placed, setup_event)("O1")
+        before = snapshot(placed)
+    
+        with pytest.raises(ValueError):
+            if event == "place":
+                placed.place("O1", "A", 1, 1_000)
+            else:
+                getattr(placed, event)("O1")
+    
+        assert placed.orders["O1"]["status"] == expected_state
+>       assert placed.stock["A"] == expected_stock
+E       assert 9 == 5
+
+tests/test_orders.py:196: AssertionError
+______________ test_invalid_transition_from_existing_order[ST-13] ______________
+
+placed = <bookstore.orders.Bookstore object at 0x7f8daa0c31d0>
+setup_event = 'cancel', event = 'place', expected_state = 'CANCELLED'
+expected_stock = 5
+
+    @pytest.mark.parametrize(
+        "setup_event, event, expected_state, expected_stock",
+        [
+            pytest.param(None, "place", "PLACED", 3, id="ST-07"),
+            pytest.param("ship", "ship", "SHIPPED", 3, id="ST-08"),
+            pytest.param("ship", "cancel", "SHIPPED", 3, id="ST-09"),
+            pytest.param("ship", "place", "SHIPPED", 3, id="ST-10"),
+            pytest.param("cancel", "ship", "CANCELLED", 5, id="ST-11"),
+            pytest.param("cancel", "cancel", "CANCELLED", 5, id="ST-12"),
+            pytest.param("cancel", "place", "CANCELLED", 5, id="ST-13"),
+        ],
+    )
+    def test_invalid_transition_from_existing_order(placed, setup_event, event,
+                                                    expected_state, expected_stock):
+        """L1, L3, L4, O1, O6"""
+        if setup_event is not None:
+            getattr(placed, setup_event)("O1")
+        before = snapshot(placed)
+    
+        with pytest.raises(ValueError):
+            if event == "place":
+                placed.place("O1", "A", 1, 1_000)
+            else:
+                getattr(placed, event)("O1")
+    
+        assert placed.orders["O1"]["status"] == expected_state
+>       assert placed.stock["A"] == expected_stock
+E       assert 9 == 5
+
+tests/test_orders.py:196: AssertionError
+___________________________ test_order_reduces_stock ___________________________
+
+    def test_order_reduces_stock():
+        shop = Bookstore({'A': 5})
+        shop.place('O1', 'A', 2, 2000)
+>       assert shop.stock['A'] == 3
+E       assert 7 == 3
+
+tests/test_starter.py:12: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_valid_quantity_places_order[BV-Q3] - assert...
+FAILED tests/test_orders.py::test_valid_quantity_places_order[BV-Q4] - assert...
+FAILED tests/test_orders.py::test_valid_quantity_places_order[BV-Q5] - assert...
+FAILED tests/test_orders.py::test_minimum_unit_price_accepted - assert 6 == 4
+FAILED tests/test_orders.py::test_successful_order_stores_total[standard] - a...
+FAILED tests/test_orders.py::test_successful_order_stores_total[premium] - as...
+FAILED tests/test_orders.py::test_successful_order_stores_total[coupon-express]
+FAILED tests/test_orders.py::test_st01_place_valid_from_none - assert 7 == 3
+FAILED tests/test_orders.py::test_st05_ship_placed_order - assert 7 == 3
+FAILED tests/test_orders.py::test_st06_cancel_placed_order - assert 9 == 5
+FAILED tests/test_orders.py::test_invalid_transition_from_existing_order[ST-07]
+FAILED tests/test_orders.py::test_invalid_transition_from_existing_order[ST-08]
+FAILED tests/test_orders.py::test_invalid_transition_from_existing_order[ST-09]
+FAILED tests/test_orders.py::test_invalid_transition_from_existing_order[ST-10]
+FAILED tests/test_orders.py::test_invalid_transition_from_existing_order[ST-11]
+FAILED tests/test_orders.py::test_invalid_transition_from_existing_order[ST-12]
+FAILED tests/test_orders.py::test_invalid_transition_from_existing_order[ST-13]
+FAILED tests/test_starter.py::test_order_reduces_stock - assert 7 == 3
+18 failed, 56 passed in 0.18s

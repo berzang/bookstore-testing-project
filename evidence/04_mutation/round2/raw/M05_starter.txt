@@ -1,0 +1,6 @@
+M05 bookstore/pricing.py:8
+- if coupon:
++ if not coupon:
+
+..                                                                       [100%]
+2 passed in 0.01s

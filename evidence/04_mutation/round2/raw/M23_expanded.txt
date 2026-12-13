@@ -1,0 +1,33 @@
+M23 bookstore/pricing.py:27
+- return subtotal - discount + shipping_fee(subtotal, premium, express)
++ return subtotal - discount + shipping_fee(subtotal, premium, False)
+
+..............F......................................................... [ 97%]
+..                                                                       [100%]
+=================================== FAILURES ===================================
+______________ test_successful_order_stores_total[coupon-express] ______________
+
+shop = <bookstore.orders.Bookstore object at 0x7f3b95a57bf0>, quantity = 1
+unit_price = 3000, premium = False, coupon = True, express = True
+expected_total = 4350
+
+    @pytest.mark.parametrize(
+        "quantity, unit_price, premium, coupon, express, expected_total",
+        [
+            pytest.param(2, 1_000, False, False, False, 3_000, id="standard"),
+            pytest.param(2, 2_000, True, False, False, 4_100, id="premium"),
+            pytest.param(1, 3_000, False, True, True, 4_350, id="coupon-express"),
+        ],
+    )
+    def test_successful_order_stores_total(shop, quantity, unit_price, premium,
+                                           coupon, express, expected_total):
+        """O7"""
+        total = shop.place("O1", "A", quantity, unit_price,
+                           premium=premium, coupon=coupon, express=express)
+>       assert total == expected_total
+E       assert 3850 == 4350
+
+tests/test_orders.py:117: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_successful_order_stores_total[coupon-express]
+1 failed, 73 passed in 0.09s

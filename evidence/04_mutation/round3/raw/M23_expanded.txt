@@ -1,0 +1,60 @@
+M23 bookstore/pricing.py:27
+- return subtotal - discount + shipping_fee(subtotal, premium, express)
++ return subtotal - discount + shipping_fee(subtotal, premium, False)
+
+..............F......................................................... [ 94%]
+F...                                                                     [100%]
+=================================== FAILURES ===================================
+______________ test_successful_order_stores_total[coupon-express] ______________
+
+shop = <bookstore.orders.Bookstore object at 0x7f496a674b00>, quantity = 1
+unit_price = 3000, premium = False, coupon = True, express = True
+expected_total = 4350
+
+    @pytest.mark.parametrize(
+        "quantity, unit_price, premium, coupon, express, expected_total",
+        [
+            pytest.param(2, 1_000, False, False, False, 3_000, id="standard"),
+            pytest.param(2, 2_000, True, False, False, 4_100, id="premium"),
+            pytest.param(1, 3_000, False, True, True, 4_350, id="coupon-express"),
+        ],
+    )
+    def test_successful_order_stores_total(shop, quantity, unit_price, premium,
+                                           coupon, express, expected_total):
+        """O7"""
+        total = shop.place("O1", "A", quantity, unit_price,
+                           premium=premium, coupon=coupon, express=express)
+>       assert total == expected_total
+E       assert 3850 == 4350
+
+tests/test_orders.py:117: AssertionError
+___________________________ test_order_total[BV-T8] ____________________________
+
+subtotal = 14999, premium = False, coupon = False, express = True
+expected_total = 16499
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, express, expected_total",
+        [
+            pytest.param(0, False, False, False, 1_000, id="BV-T1"),
+            pytest.param(9_999, True, False, False, 9_500, id="BV-T2"),
+            pytest.param(10_000, True, False, False, 9_000, id="BV-T3"),
+            pytest.param(10_001, True, False, False, 9_001, id="BV-T4"),
+            pytest.param(999, False, True, False, 1_950, id="BV-T5"),
+            pytest.param(15_000, True, False, False, 12_750, id="BV-T6"),
+            pytest.param(15_000, False, True, False, 14_250, id="BV-T7"),
+            pytest.param(14_999, False, False, True, 16_499, id="BV-T8"),
+            pytest.param(15_000, False, False, True, 15_000, id="BV-T9"),
+        ],
+    )
+    def test_order_total(subtotal, premium, coupon, express, expected_total):
+        """T1-T3"""
+>       assert order_total(subtotal, premium, coupon, express) == expected_total
+E       assert 15999 == 16499
+E        +  where 15999 = order_total(14999, False, False, True)
+
+tests/test_pricing.py:119: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_successful_order_stores_total[coupon-express]
+FAILED tests/test_pricing.py::test_order_total[BV-T8] - assert 15999 == 16499
+2 failed, 74 passed in 0.10s

@@ -1,0 +1,499 @@
+M12 bookstore/orders.py:10
+- if order_id in self.orders:
++ if order_id not in self.orders:
+
+...FFF...F.EFFFF...EEEEEEEEE............................................ [ 97%]
+.F                                                                       [100%]
+==================================== ERRORS ====================================
+___ ERROR at setup of test_duplicate_order_id_rejected_without_side_effects ____
+
+shop = <bookstore.orders.Bookstore object at 0x7fc324a56960>
+
+    @pytest.fixture
+    def placed(shop):
+>       shop.place("O1", "A", 2, 1_000)
+
+tests/test_orders.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7fc324a56960>, order_id = 'O1'
+sku = 'A', quantity = 2, unit_price = 1000, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id not in self.orders:
+>           raise ValueError('duplicate order')
+E           ValueError: duplicate order
+
+bookstore/orders.py:11: ValueError
+________________ ERROR at setup of test_st05_ship_placed_order _________________
+
+shop = <bookstore.orders.Bookstore object at 0x7fc3249e20f0>
+
+    @pytest.fixture
+    def placed(shop):
+>       shop.place("O1", "A", 2, 1_000)
+
+tests/test_orders.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7fc3249e20f0>, order_id = 'O1'
+sku = 'A', quantity = 2, unit_price = 1000, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id not in self.orders:
+>           raise ValueError('duplicate order')
+E           ValueError: duplicate order
+
+bookstore/orders.py:11: ValueError
+_______________ ERROR at setup of test_st06_cancel_placed_order ________________
+
+shop = <bookstore.orders.Bookstore object at 0x7fc3249e2060>
+
+    @pytest.fixture
+    def placed(shop):
+>       shop.place("O1", "A", 2, 1_000)
+
+tests/test_orders.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7fc3249e2060>, order_id = 'O1'
+sku = 'A', quantity = 2, unit_price = 1000, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id not in self.orders:
+>           raise ValueError('duplicate order')
+E           ValueError: duplicate order
+
+bookstore/orders.py:11: ValueError
+_____ ERROR at setup of test_invalid_transition_from_existing_order[ST-07] _____
+
+shop = <bookstore.orders.Bookstore object at 0x7fc324a56510>
+
+    @pytest.fixture
+    def placed(shop):
+>       shop.place("O1", "A", 2, 1_000)
+
+tests/test_orders.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7fc324a56510>, order_id = 'O1'
+sku = 'A', quantity = 2, unit_price = 1000, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id not in self.orders:
+>           raise ValueError('duplicate order')
+E           ValueError: duplicate order
+
+bookstore/orders.py:11: ValueError
+_____ ERROR at setup of test_invalid_transition_from_existing_order[ST-08] _____
+
+shop = <bookstore.orders.Bookstore object at 0x7fc324a559a0>
+
+    @pytest.fixture
+    def placed(shop):
+>       shop.place("O1", "A", 2, 1_000)
+
+tests/test_orders.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7fc324a559a0>, order_id = 'O1'
+sku = 'A', quantity = 2, unit_price = 1000, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id not in self.orders:
+>           raise ValueError('duplicate order')
+E           ValueError: duplicate order
+
+bookstore/orders.py:11: ValueError
+_____ ERROR at setup of test_invalid_transition_from_existing_order[ST-09] _____
+
+shop = <bookstore.orders.Bookstore object at 0x7fc324a56120>
+
+    @pytest.fixture
+    def placed(shop):
+>       shop.place("O1", "A", 2, 1_000)
+
+tests/test_orders.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7fc324a56120>, order_id = 'O1'
+sku = 'A', quantity = 2, unit_price = 1000, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id not in self.orders:
+>           raise ValueError('duplicate order')
+E           ValueError: duplicate order
+
+bookstore/orders.py:11: ValueError
+_____ ERROR at setup of test_invalid_transition_from_existing_order[ST-10] _____
+
+shop = <bookstore.orders.Bookstore object at 0x7fc324c022a0>
+
+    @pytest.fixture
+    def placed(shop):
+>       shop.place("O1", "A", 2, 1_000)
+
+tests/test_orders.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7fc324c022a0>, order_id = 'O1'
+sku = 'A', quantity = 2, unit_price = 1000, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id not in self.orders:
+>           raise ValueError('duplicate order')
+E           ValueError: duplicate order
+
+bookstore/orders.py:11: ValueError
+_____ ERROR at setup of test_invalid_transition_from_existing_order[ST-11] _____
+
+shop = <bookstore.orders.Bookstore object at 0x7fc3249e1c10>
+
+    @pytest.fixture
+    def placed(shop):
+>       shop.place("O1", "A", 2, 1_000)
+
+tests/test_orders.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7fc3249e1c10>, order_id = 'O1'
+sku = 'A', quantity = 2, unit_price = 1000, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id not in self.orders:
+>           raise ValueError('duplicate order')
+E           ValueError: duplicate order
+
+bookstore/orders.py:11: ValueError
+_____ ERROR at setup of test_invalid_transition_from_existing_order[ST-12] _____
+
+shop = <bookstore.orders.Bookstore object at 0x7fc3249e0d10>
+
+    @pytest.fixture
+    def placed(shop):
+>       shop.place("O1", "A", 2, 1_000)
+
+tests/test_orders.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7fc3249e0d10>, order_id = 'O1'
+sku = 'A', quantity = 2, unit_price = 1000, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id not in self.orders:
+>           raise ValueError('duplicate order')
+E           ValueError: duplicate order
+
+bookstore/orders.py:11: ValueError
+_____ ERROR at setup of test_invalid_transition_from_existing_order[ST-13] _____
+
+shop = <bookstore.orders.Bookstore object at 0x7fc3249e2cc0>
+
+    @pytest.fixture
+    def placed(shop):
+>       shop.place("O1", "A", 2, 1_000)
+
+tests/test_orders.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7fc3249e2cc0>, order_id = 'O1'
+sku = 'A', quantity = 2, unit_price = 1000, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id not in self.orders:
+>           raise ValueError('duplicate order')
+E           ValueError: duplicate order
+
+bookstore/orders.py:11: ValueError
+=================================== FAILURES ===================================
+___________________ test_valid_quantity_places_order[BV-Q3] ____________________
+
+shop = <bookstore.orders.Bookstore object at 0x7fc324bf3050>, quantity = 1
+stock_after = 4
+
+    @pytest.mark.parametrize(
+        "quantity, stock_after",
+        [
+            pytest.param(1, 4, id="BV-Q3"),
+            pytest.param(4, 1, id="BV-Q4"),
+            pytest.param(5, 0, id="BV-Q5"),
+        ],
+    )
+    def test_valid_quantity_places_order(shop, quantity, stock_after):
+        """O3, O5, O7"""
+>       shop.place("O1", "A", quantity, 1_000)
+
+tests/test_orders.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7fc324bf3050>, order_id = 'O1'
+sku = 'A', quantity = 1, unit_price = 1000, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id not in self.orders:
+>           raise ValueError('duplicate order')
+E           ValueError: duplicate order
+
+bookstore/orders.py:11: ValueError
+___________________ test_valid_quantity_places_order[BV-Q4] ____________________
+
+shop = <bookstore.orders.Bookstore object at 0x7fc324a557f0>, quantity = 4
+stock_after = 1
+
+    @pytest.mark.parametrize(
+        "quantity, stock_after",
+        [
+            pytest.param(1, 4, id="BV-Q3"),
+            pytest.param(4, 1, id="BV-Q4"),
+            pytest.param(5, 0, id="BV-Q5"),
+        ],
+    )
+    def test_valid_quantity_places_order(shop, quantity, stock_after):
+        """O3, O5, O7"""
+>       shop.place("O1", "A", quantity, 1_000)
+
+tests/test_orders.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7fc324a557f0>, order_id = 'O1'
+sku = 'A', quantity = 4, unit_price = 1000, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id not in self.orders:
+>           raise ValueError('duplicate order')
+E           ValueError: duplicate order
+
+bookstore/orders.py:11: ValueError
+___________________ test_valid_quantity_places_order[BV-Q5] ____________________
+
+shop = <bookstore.orders.Bookstore object at 0x7fc324a562d0>, quantity = 5
+stock_after = 0
+
+    @pytest.mark.parametrize(
+        "quantity, stock_after",
+        [
+            pytest.param(1, 4, id="BV-Q3"),
+            pytest.param(4, 1, id="BV-Q4"),
+            pytest.param(5, 0, id="BV-Q5"),
+        ],
+    )
+    def test_valid_quantity_places_order(shop, quantity, stock_after):
+        """O3, O5, O7"""
+>       shop.place("O1", "A", quantity, 1_000)
+
+tests/test_orders.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7fc324a562d0>, order_id = 'O1'
+sku = 'A', quantity = 5, unit_price = 1000, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id not in self.orders:
+>           raise ValueError('duplicate order')
+E           ValueError: duplicate order
+
+bookstore/orders.py:11: ValueError
+_______________________ test_minimum_unit_price_accepted _______________________
+
+shop = <bookstore.orders.Bookstore object at 0x7fc324a55550>
+
+    def test_minimum_unit_price_accepted(shop):
+        """BV-U3: O4, O7"""
+>       total = shop.place("O1", "A", 1, 1)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_orders.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7fc324a55550>, order_id = 'O1'
+sku = 'A', quantity = 1, unit_price = 1, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id not in self.orders:
+>           raise ValueError('duplicate order')
+E           ValueError: duplicate order
+
+bookstore/orders.py:11: ValueError
+_________________ test_successful_order_stores_total[standard] _________________
+
+shop = <bookstore.orders.Bookstore object at 0x7fc324a57d70>, quantity = 2
+unit_price = 1000, premium = False, coupon = False, express = False
+expected_total = 3000
+
+    @pytest.mark.parametrize(
+        "quantity, unit_price, premium, coupon, express, expected_total",
+        [
+            pytest.param(2, 1_000, False, False, False, 3_000, id="standard"),
+            pytest.param(2, 2_000, True, False, False, 4_100, id="premium"),
+            pytest.param(1, 3_000, False, True, True, 4_350, id="coupon-express"),
+        ],
+    )
+    def test_successful_order_stores_total(shop, quantity, unit_price, premium,
+                                           coupon, express, expected_total):
+        """O7"""
+>       total = shop.place("O1", "A", quantity, unit_price,
+                           premium=premium, coupon=coupon, express=express)
+
+tests/test_orders.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7fc324a57d70>, order_id = 'O1'
+sku = 'A', quantity = 2, unit_price = 1000, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id not in self.orders:
+>           raise ValueError('duplicate order')
+E           ValueError: duplicate order
+
+bookstore/orders.py:11: ValueError
+_________________ test_successful_order_stores_total[premium] __________________
+
+shop = <bookstore.orders.Bookstore object at 0x7fc324a55790>, quantity = 2
+unit_price = 2000, premium = True, coupon = False, express = False
+expected_total = 4100
+
+    @pytest.mark.parametrize(
+        "quantity, unit_price, premium, coupon, express, expected_total",
+        [
+            pytest.param(2, 1_000, False, False, False, 3_000, id="standard"),
+            pytest.param(2, 2_000, True, False, False, 4_100, id="premium"),
+            pytest.param(1, 3_000, False, True, True, 4_350, id="coupon-express"),
+        ],
+    )
+    def test_successful_order_stores_total(shop, quantity, unit_price, premium,
+                                           coupon, express, expected_total):
+        """O7"""
+>       total = shop.place("O1", "A", quantity, unit_price,
+                           premium=premium, coupon=coupon, express=express)
+
+tests/test_orders.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7fc324a55790>, order_id = 'O1'
+sku = 'A', quantity = 2, unit_price = 2000, premium = True, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id not in self.orders:
+>           raise ValueError('duplicate order')
+E           ValueError: duplicate order
+
+bookstore/orders.py:11: ValueError
+______________ test_successful_order_stores_total[coupon-express] ______________
+
+shop = <bookstore.orders.Bookstore object at 0x7fc3249e0140>, quantity = 1
+unit_price = 3000, premium = False, coupon = True, express = True
+expected_total = 4350
+
+    @pytest.mark.parametrize(
+        "quantity, unit_price, premium, coupon, express, expected_total",
+        [
+            pytest.param(2, 1_000, False, False, False, 3_000, id="standard"),
+            pytest.param(2, 2_000, True, False, False, 4_100, id="premium"),
+            pytest.param(1, 3_000, False, True, True, 4_350, id="coupon-express"),
+        ],
+    )
+    def test_successful_order_stores_total(shop, quantity, unit_price, premium,
+                                           coupon, express, expected_total):
+        """O7"""
+>       total = shop.place("O1", "A", quantity, unit_price,
+                           premium=premium, coupon=coupon, express=express)
+
+tests/test_orders.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7fc3249e0140>, order_id = 'O1'
+sku = 'A', quantity = 1, unit_price = 3000, premium = False, coupon = True
+express = True
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id not in self.orders:
+>           raise ValueError('duplicate order')
+E           ValueError: duplicate order
+
+bookstore/orders.py:11: ValueError
+_______________________ test_st01_place_valid_from_none ________________________
+
+shop = <bookstore.orders.Bookstore object at 0x7fc3249e0200>
+
+    def test_st01_place_valid_from_none(shop):
+        """ST-01: O7"""
+>       shop.place("O1", "A", 2, 1_000)
+
+tests/test_orders.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7fc3249e0200>, order_id = 'O1'
+sku = 'A', quantity = 2, unit_price = 1000, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id not in self.orders:
+>           raise ValueError('duplicate order')
+E           ValueError: duplicate order
+
+bookstore/orders.py:11: ValueError
+___________________________ test_order_reduces_stock ___________________________
+
+    def test_order_reduces_stock():
+        shop = Bookstore({'A': 5})
+>       shop.place('O1', 'A', 2, 2000)
+
+tests/test_starter.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7fc324a70b90>, order_id = 'O1'
+sku = 'A', quantity = 2, unit_price = 2000, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id not in self.orders:
+>           raise ValueError('duplicate order')
+E           ValueError: duplicate order
+
+bookstore/orders.py:11: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_valid_quantity_places_order[BV-Q3] - ValueE...
+FAILED tests/test_orders.py::test_valid_quantity_places_order[BV-Q4] - ValueE...
+FAILED tests/test_orders.py::test_valid_quantity_places_order[BV-Q5] - ValueE...
+FAILED tests/test_orders.py::test_minimum_unit_price_accepted - ValueError: d...
+FAILED tests/test_orders.py::test_successful_order_stores_total[standard] - V...
+FAILED tests/test_orders.py::test_successful_order_stores_total[premium] - Va...
+FAILED tests/test_orders.py::test_successful_order_stores_total[coupon-express]
+FAILED tests/test_orders.py::test_st01_place_valid_from_none - ValueError: du...
+FAILED tests/test_starter.py::test_order_reduces_stock - ValueError: duplicat...
+9 failed, 55 passed, 10 errors in 0.19s

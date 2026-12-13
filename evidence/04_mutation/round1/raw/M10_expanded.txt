@@ -1,0 +1,84 @@
+M10 bookstore/pricing.py:26
+- discount = subtotal * discount_rate(subtotal, premium, coupon) // 100
++ discount = subtotal * discount_rate(subtotal, premium, coupon) / 100
+
+..................................................................F.FF.. [ 97%]
+..                                                                       [100%]
+=================================== FAILURES ===================================
+___________________________ test_order_total[BV-T2] ____________________________
+
+subtotal = 9999, premium = True, coupon = False, express = False
+expected_total = 9500
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, express, expected_total",
+        [
+            pytest.param(0, False, False, False, 1_000, id="BV-T1"),
+            pytest.param(9_999, True, False, False, 9_500, id="BV-T2"),
+            pytest.param(10_000, True, False, False, 9_000, id="BV-T3"),
+            pytest.param(10_001, True, False, False, 9_001, id="BV-T4"),
+            pytest.param(999, False, True, False, 1_950, id="BV-T5"),
+            pytest.param(15_000, True, False, False, 12_750, id="BV-T6"),
+            pytest.param(15_000, False, True, False, 14_250, id="BV-T7"),
+        ],
+    )
+    def test_order_total(subtotal, premium, coupon, express, expected_total):
+        """T1-T3"""
+>       assert order_total(subtotal, premium, coupon, express) == expected_total
+E       assert 9499.1 == 9500
+E        +  where 9499.1 = order_total(9999, True, False, False)
+
+tests/test_pricing.py:117: AssertionError
+___________________________ test_order_total[BV-T4] ____________________________
+
+subtotal = 10001, premium = True, coupon = False, express = False
+expected_total = 9001
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, express, expected_total",
+        [
+            pytest.param(0, False, False, False, 1_000, id="BV-T1"),
+            pytest.param(9_999, True, False, False, 9_500, id="BV-T2"),
+            pytest.param(10_000, True, False, False, 9_000, id="BV-T3"),
+            pytest.param(10_001, True, False, False, 9_001, id="BV-T4"),
+            pytest.param(999, False, True, False, 1_950, id="BV-T5"),
+            pytest.param(15_000, True, False, False, 12_750, id="BV-T6"),
+            pytest.param(15_000, False, True, False, 14_250, id="BV-T7"),
+        ],
+    )
+    def test_order_total(subtotal, premium, coupon, express, expected_total):
+        """T1-T3"""
+>       assert order_total(subtotal, premium, coupon, express) == expected_total
+E       assert 9000.85 == 9001
+E        +  where 9000.85 = order_total(10001, True, False, False)
+
+tests/test_pricing.py:117: AssertionError
+___________________________ test_order_total[BV-T5] ____________________________
+
+subtotal = 999, premium = False, coupon = True, express = False
+expected_total = 1950
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, express, expected_total",
+        [
+            pytest.param(0, False, False, False, 1_000, id="BV-T1"),
+            pytest.param(9_999, True, False, False, 9_500, id="BV-T2"),
+            pytest.param(10_000, True, False, False, 9_000, id="BV-T3"),
+            pytest.param(10_001, True, False, False, 9_001, id="BV-T4"),
+            pytest.param(999, False, True, False, 1_950, id="BV-T5"),
+            pytest.param(15_000, True, False, False, 12_750, id="BV-T6"),
+            pytest.param(15_000, False, True, False, 14_250, id="BV-T7"),
+        ],
+    )
+    def test_order_total(subtotal, premium, coupon, express, expected_total):
+        """T1-T3"""
+>       assert order_total(subtotal, premium, coupon, express) == expected_total
+E       assert 1949.05 == 1950
+E        +  where 1949.05 = order_total(999, False, True, False)
+
+tests/test_pricing.py:117: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_pricing.py::test_order_total[BV-T2] - assert 9499.1 == 9500
+FAILED tests/test_pricing.py::test_order_total[BV-T4] - assert 9000.85 == 9001
+FAILED tests/test_pricing.py::test_order_total[BV-T5] - assert 1949.05 == 1950
+3 failed, 71 passed in 0.11s

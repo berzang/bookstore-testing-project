@@ -1,0 +1,259 @@
+M07 bookstore/pricing.py:16
+- if subtotal >= 15000:
++ if subtotal >= 10000:
+
+.......................................................FFFF.F..FF..FF... [ 94%]
+F...                                                                     [100%]
+=================================== FAILURES ===================================
+_______________________ test_shipping_decision_table[R5] _______________________
+
+subtotal = 14999, premium = True, express = True, expected_fee = 500
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, express, expected_fee",
+        [
+            pytest.param(15_000, True, True, 0, id="R1"),
+            pytest.param(15_000, True, False, 0, id="R2"),
+            pytest.param(15_000, False, True, 0, id="R3"),
+            pytest.param(15_000, False, False, 0, id="R4"),
+            pytest.param(14_999, True, True, 500, id="R5"),
+            pytest.param(14_999, True, False, 500, id="R6"),
+            pytest.param(14_999, False, True, 1_500, id="R7"),
+            pytest.param(14_999, False, False, 1_000, id="R8"),
+        ],
+    )
+    def test_shipping_decision_table(subtotal, premium, express, expected_fee):
+        """S1-S4"""
+>       assert shipping_fee(subtotal, premium, express) == expected_fee
+E       assert 0 == 500
+E        +  where 0 = shipping_fee(14999, True, True)
+
+tests/test_pricing.py:84: AssertionError
+_______________________ test_shipping_decision_table[R6] _______________________
+
+subtotal = 14999, premium = True, express = False, expected_fee = 500
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, express, expected_fee",
+        [
+            pytest.param(15_000, True, True, 0, id="R1"),
+            pytest.param(15_000, True, False, 0, id="R2"),
+            pytest.param(15_000, False, True, 0, id="R3"),
+            pytest.param(15_000, False, False, 0, id="R4"),
+            pytest.param(14_999, True, True, 500, id="R5"),
+            pytest.param(14_999, True, False, 500, id="R6"),
+            pytest.param(14_999, False, True, 1_500, id="R7"),
+            pytest.param(14_999, False, False, 1_000, id="R8"),
+        ],
+    )
+    def test_shipping_decision_table(subtotal, premium, express, expected_fee):
+        """S1-S4"""
+>       assert shipping_fee(subtotal, premium, express) == expected_fee
+E       assert 0 == 500
+E        +  where 0 = shipping_fee(14999, True, False)
+
+tests/test_pricing.py:84: AssertionError
+_______________________ test_shipping_decision_table[R7] _______________________
+
+subtotal = 14999, premium = False, express = True, expected_fee = 1500
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, express, expected_fee",
+        [
+            pytest.param(15_000, True, True, 0, id="R1"),
+            pytest.param(15_000, True, False, 0, id="R2"),
+            pytest.param(15_000, False, True, 0, id="R3"),
+            pytest.param(15_000, False, False, 0, id="R4"),
+            pytest.param(14_999, True, True, 500, id="R5"),
+            pytest.param(14_999, True, False, 500, id="R6"),
+            pytest.param(14_999, False, True, 1_500, id="R7"),
+            pytest.param(14_999, False, False, 1_000, id="R8"),
+        ],
+    )
+    def test_shipping_decision_table(subtotal, premium, express, expected_fee):
+        """S1-S4"""
+>       assert shipping_fee(subtotal, premium, express) == expected_fee
+E       assert 0 == 1500
+E        +  where 0 = shipping_fee(14999, False, True)
+
+tests/test_pricing.py:84: AssertionError
+_______________________ test_shipping_decision_table[R8] _______________________
+
+subtotal = 14999, premium = False, express = False, expected_fee = 1000
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, express, expected_fee",
+        [
+            pytest.param(15_000, True, True, 0, id="R1"),
+            pytest.param(15_000, True, False, 0, id="R2"),
+            pytest.param(15_000, False, True, 0, id="R3"),
+            pytest.param(15_000, False, False, 0, id="R4"),
+            pytest.param(14_999, True, True, 500, id="R5"),
+            pytest.param(14_999, True, False, 500, id="R6"),
+            pytest.param(14_999, False, True, 1_500, id="R7"),
+            pytest.param(14_999, False, False, 1_000, id="R8"),
+        ],
+    )
+    def test_shipping_decision_table(subtotal, premium, express, expected_fee):
+        """S1-S4"""
+>       assert shipping_fee(subtotal, premium, express) == expected_fee
+E       assert 0 == 1000
+E        +  where 0 = shipping_fee(14999, False, False)
+
+tests/test_pricing.py:84: AssertionError
+_______________________ test_shipping_boundaries[BV-S3] ________________________
+
+subtotal = 14999, premium = False, express = False, expected_fee = 1000
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, express, expected_fee",
+        [
+            pytest.param(0, False, False, 1_000, id="BV-S2"),
+            pytest.param(14_999, False, False, 1_000, id="BV-S3"),
+            pytest.param(15_000, False, False, 0, id="BV-S4"),
+            pytest.param(15_001, False, False, 0, id="BV-S5"),
+            pytest.param(14_999, True, False, 500, id="BV-S6"),
+            pytest.param(14_999, False, True, 1_500, id="BV-S7"),
+        ],
+    )
+    def test_shipping_boundaries(subtotal, premium, express, expected_fee):
+        """P1, S1-S4"""
+>       assert shipping_fee(subtotal, premium, express) == expected_fee
+E       assert 0 == 1000
+E        +  where 0 = shipping_fee(14999, False, False)
+
+tests/test_pricing.py:100: AssertionError
+_______________________ test_shipping_boundaries[BV-S6] ________________________
+
+subtotal = 14999, premium = True, express = False, expected_fee = 500
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, express, expected_fee",
+        [
+            pytest.param(0, False, False, 1_000, id="BV-S2"),
+            pytest.param(14_999, False, False, 1_000, id="BV-S3"),
+            pytest.param(15_000, False, False, 0, id="BV-S4"),
+            pytest.param(15_001, False, False, 0, id="BV-S5"),
+            pytest.param(14_999, True, False, 500, id="BV-S6"),
+            pytest.param(14_999, False, True, 1_500, id="BV-S7"),
+        ],
+    )
+    def test_shipping_boundaries(subtotal, premium, express, expected_fee):
+        """P1, S1-S4"""
+>       assert shipping_fee(subtotal, premium, express) == expected_fee
+E       assert 0 == 500
+E        +  where 0 = shipping_fee(14999, True, False)
+
+tests/test_pricing.py:100: AssertionError
+_______________________ test_shipping_boundaries[BV-S7] ________________________
+
+subtotal = 14999, premium = False, express = True, expected_fee = 1500
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, express, expected_fee",
+        [
+            pytest.param(0, False, False, 1_000, id="BV-S2"),
+            pytest.param(14_999, False, False, 1_000, id="BV-S3"),
+            pytest.param(15_000, False, False, 0, id="BV-S4"),
+            pytest.param(15_001, False, False, 0, id="BV-S5"),
+            pytest.param(14_999, True, False, 500, id="BV-S6"),
+            pytest.param(14_999, False, True, 1_500, id="BV-S7"),
+        ],
+    )
+    def test_shipping_boundaries(subtotal, premium, express, expected_fee):
+        """P1, S1-S4"""
+>       assert shipping_fee(subtotal, premium, express) == expected_fee
+E       assert 0 == 1500
+E        +  where 0 = shipping_fee(14999, False, True)
+
+tests/test_pricing.py:100: AssertionError
+___________________________ test_order_total[BV-T3] ____________________________
+
+subtotal = 10000, premium = True, coupon = False, express = False
+expected_total = 9000
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, express, expected_total",
+        [
+            pytest.param(0, False, False, False, 1_000, id="BV-T1"),
+            pytest.param(9_999, True, False, False, 9_500, id="BV-T2"),
+            pytest.param(10_000, True, False, False, 9_000, id="BV-T3"),
+            pytest.param(10_001, True, False, False, 9_001, id="BV-T4"),
+            pytest.param(999, False, True, False, 1_950, id="BV-T5"),
+            pytest.param(15_000, True, False, False, 12_750, id="BV-T6"),
+            pytest.param(15_000, False, True, False, 14_250, id="BV-T7"),
+            pytest.param(14_999, False, False, True, 16_499, id="BV-T8"),
+            pytest.param(15_000, False, False, True, 15_000, id="BV-T9"),
+        ],
+    )
+    def test_order_total(subtotal, premium, coupon, express, expected_total):
+        """T1-T3"""
+>       assert order_total(subtotal, premium, coupon, express) == expected_total
+E       assert 8500 == 9000
+E        +  where 8500 = order_total(10000, True, False, False)
+
+tests/test_pricing.py:119: AssertionError
+___________________________ test_order_total[BV-T4] ____________________________
+
+subtotal = 10001, premium = True, coupon = False, express = False
+expected_total = 9001
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, express, expected_total",
+        [
+            pytest.param(0, False, False, False, 1_000, id="BV-T1"),
+            pytest.param(9_999, True, False, False, 9_500, id="BV-T2"),
+            pytest.param(10_000, True, False, False, 9_000, id="BV-T3"),
+            pytest.param(10_001, True, False, False, 9_001, id="BV-T4"),
+            pytest.param(999, False, True, False, 1_950, id="BV-T5"),
+            pytest.param(15_000, True, False, False, 12_750, id="BV-T6"),
+            pytest.param(15_000, False, True, False, 14_250, id="BV-T7"),
+            pytest.param(14_999, False, False, True, 16_499, id="BV-T8"),
+            pytest.param(15_000, False, False, True, 15_000, id="BV-T9"),
+        ],
+    )
+    def test_order_total(subtotal, premium, coupon, express, expected_total):
+        """T1-T3"""
+>       assert order_total(subtotal, premium, coupon, express) == expected_total
+E       assert 8501 == 9001
+E        +  where 8501 = order_total(10001, True, False, False)
+
+tests/test_pricing.py:119: AssertionError
+___________________________ test_order_total[BV-T8] ____________________________
+
+subtotal = 14999, premium = False, coupon = False, express = True
+expected_total = 16499
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, express, expected_total",
+        [
+            pytest.param(0, False, False, False, 1_000, id="BV-T1"),
+            pytest.param(9_999, True, False, False, 9_500, id="BV-T2"),
+            pytest.param(10_000, True, False, False, 9_000, id="BV-T3"),
+            pytest.param(10_001, True, False, False, 9_001, id="BV-T4"),
+            pytest.param(999, False, True, False, 1_950, id="BV-T5"),
+            pytest.param(15_000, True, False, False, 12_750, id="BV-T6"),
+            pytest.param(15_000, False, True, False, 14_250, id="BV-T7"),
+            pytest.param(14_999, False, False, True, 16_499, id="BV-T8"),
+            pytest.param(15_000, False, False, True, 15_000, id="BV-T9"),
+        ],
+    )
+    def test_order_total(subtotal, premium, coupon, express, expected_total):
+        """T1-T3"""
+>       assert order_total(subtotal, premium, coupon, express) == expected_total
+E       assert 14999 == 16499
+E        +  where 14999 = order_total(14999, False, False, True)
+
+tests/test_pricing.py:119: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_pricing.py::test_shipping_decision_table[R5] - assert 0 == 500
+FAILED tests/test_pricing.py::test_shipping_decision_table[R6] - assert 0 == 500
+FAILED tests/test_pricing.py::test_shipping_decision_table[R7] - assert 0 == ...
+FAILED tests/test_pricing.py::test_shipping_decision_table[R8] - assert 0 == ...
+FAILED tests/test_pricing.py::test_shipping_boundaries[BV-S3] - assert 0 == 1000
+FAILED tests/test_pricing.py::test_shipping_boundaries[BV-S6] - assert 0 == 500
+FAILED tests/test_pricing.py::test_shipping_boundaries[BV-S7] - assert 0 == 1500
+FAILED tests/test_pricing.py::test_order_total[BV-T3] - assert 8500 == 9000
+FAILED tests/test_pricing.py::test_order_total[BV-T4] - assert 8501 == 9001
+FAILED tests/test_pricing.py::test_order_total[BV-T8] - assert 14999 == 16499
+10 failed, 66 passed in 0.14s

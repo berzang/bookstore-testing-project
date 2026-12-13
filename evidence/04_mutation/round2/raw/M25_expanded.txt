@@ -1,0 +1,93 @@
+M25 bookstore/orders.py:16
+- total = order_total(quantity * unit_price, premium, coupon, express)
++ total = order_total(quantity + unit_price, premium, coupon, express)
+
+.........F..FFF......................................................... [ 97%]
+..                                                                       [100%]
+=================================== FAILURES ===================================
+_______________________ test_minimum_unit_price_accepted _______________________
+
+shop = <bookstore.orders.Bookstore object at 0x7fcc19b6b8c0>
+
+    def test_minimum_unit_price_accepted(shop):
+        """BV-U3: O4, O7"""
+        total = shop.place("O1", "A", 1, 1)
+>       assert total == 1_001
+E       assert 1002 == 1001
+
+tests/test_orders.py:83: AssertionError
+_________________ test_successful_order_stores_total[standard] _________________
+
+shop = <bookstore.orders.Bookstore object at 0x7fcc19948e00>, quantity = 2
+unit_price = 1000, premium = False, coupon = False, express = False
+expected_total = 3000
+
+    @pytest.mark.parametrize(
+        "quantity, unit_price, premium, coupon, express, expected_total",
+        [
+            pytest.param(2, 1_000, False, False, False, 3_000, id="standard"),
+            pytest.param(2, 2_000, True, False, False, 4_100, id="premium"),
+            pytest.param(1, 3_000, False, True, True, 4_350, id="coupon-express"),
+        ],
+    )
+    def test_successful_order_stores_total(shop, quantity, unit_price, premium,
+                                           coupon, express, expected_total):
+        """O7"""
+        total = shop.place("O1", "A", quantity, unit_price,
+                           premium=premium, coupon=coupon, express=express)
+>       assert total == expected_total
+E       assert 2002 == 3000
+
+tests/test_orders.py:117: AssertionError
+_________________ test_successful_order_stores_total[premium] __________________
+
+shop = <bookstore.orders.Bookstore object at 0x7fcc19949c40>, quantity = 2
+unit_price = 2000, premium = True, coupon = False, express = False
+expected_total = 4100
+
+    @pytest.mark.parametrize(
+        "quantity, unit_price, premium, coupon, express, expected_total",
+        [
+            pytest.param(2, 1_000, False, False, False, 3_000, id="standard"),
+            pytest.param(2, 2_000, True, False, False, 4_100, id="premium"),
+            pytest.param(1, 3_000, False, True, True, 4_350, id="coupon-express"),
+        ],
+    )
+    def test_successful_order_stores_total(shop, quantity, unit_price, premium,
+                                           coupon, express, expected_total):
+        """O7"""
+        total = shop.place("O1", "A", quantity, unit_price,
+                           premium=premium, coupon=coupon, express=express)
+>       assert total == expected_total
+E       assert 2302 == 4100
+
+tests/test_orders.py:117: AssertionError
+______________ test_successful_order_stores_total[coupon-express] ______________
+
+shop = <bookstore.orders.Bookstore object at 0x7fcc1994a420>, quantity = 1
+unit_price = 3000, premium = False, coupon = True, express = True
+expected_total = 4350
+
+    @pytest.mark.parametrize(
+        "quantity, unit_price, premium, coupon, express, expected_total",
+        [
+            pytest.param(2, 1_000, False, False, False, 3_000, id="standard"),
+            pytest.param(2, 2_000, True, False, False, 4_100, id="premium"),
+            pytest.param(1, 3_000, False, True, True, 4_350, id="coupon-express"),
+        ],
+    )
+    def test_successful_order_stores_total(shop, quantity, unit_price, premium,
+                                           coupon, express, expected_total):
+        """O7"""
+        total = shop.place("O1", "A", quantity, unit_price,
+                           premium=premium, coupon=coupon, express=express)
+>       assert total == expected_total
+E       assert 4351 == 4350
+
+tests/test_orders.py:117: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_minimum_unit_price_accepted - assert 1002 =...
+FAILED tests/test_orders.py::test_successful_order_stores_total[standard] - a...
+FAILED tests/test_orders.py::test_successful_order_stores_total[premium] - as...
+FAILED tests/test_orders.py::test_successful_order_stores_total[coupon-express]
+4 failed, 70 passed in 0.11s

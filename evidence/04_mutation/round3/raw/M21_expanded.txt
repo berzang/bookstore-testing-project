@@ -1,0 +1,7 @@
+M21 bookstore/pricing.py:8
+- if coupon:
++ if coupon or premium:
+
+........................................................................ [ 94%]
+....                                                                     [100%]
+76 passed in 0.09s

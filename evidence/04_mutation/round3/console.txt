@@ -1,0 +1,38 @@
+Date: 2026-12-13T21:46:21
+Commit: 083bcab (bookstore/ or tests/ has uncommitted changes)
+Python 3.12.16, pytest 8.4.2
+Starter suite: tests/test_starter.py; expanded suite: tests
+Timeout per suite run: 30 s
+Baseline starter : 2 passed in 0.01s
+Baseline expanded: 76 passed in 0.08s
+M01 bookstore/pricing.py:2   starter=survived expanded=killed   (4 failing)
+M02 bookstore/pricing.py:4   starter=survived expanded=killed   (4 failing)
+M03 bookstore/pricing.py:4   starter=survived expanded=killed   (11 failing)
+M04 bookstore/pricing.py:5   starter=survived expanded=killed   (7 failing)
+M05 bookstore/pricing.py:8   starter=survived expanded=killed   (12 failing)
+M06 bookstore/pricing.py:16  starter=survived expanded=killed   (8 failing)
+M07 bookstore/pricing.py:16  starter=survived expanded=killed   (10 failing)
+M08 bookstore/pricing.py:19  starter=survived expanded=killed   (7 failing)
+M09 bookstore/pricing.py:22  starter=killed   expanded=killed   (8 failing)
+M10 bookstore/pricing.py:26  starter=survived expanded=killed   (3 failing)
+M11 bookstore/pricing.py:27  starter=survived expanded=killed   (8 failing)
+M12 bookstore/orders.py:10   starter=killed   expanded=killed   (9 failing)
+M13 bookstore/orders.py:12   starter=survived expanded=killed   (3 failing)
+M14 bookstore/orders.py:12   starter=survived expanded=killed   (2 failing)
+M15 bookstore/orders.py:12   starter=survived expanded=killed   (1 failing)
+M16 bookstore/orders.py:14   starter=survived expanded=killed   (1 failing)
+M17 bookstore/orders.py:17   starter=killed   expanded=killed   (18 failing)
+M18 bookstore/orders.py:24   starter=survived expanded=killed   (5 failing)
+M19 bookstore/orders.py:30   starter=survived expanded=killed   (5 failing)
+M20 bookstore/orders.py:32   starter=survived expanded=killed   (4 failing)
+M21 bookstore/pricing.py:8   starter=survived expanded=survived (0 failing)
+M22 bookstore/pricing.py:20  starter=survived expanded=survived (0 failing)
+M23 bookstore/pricing.py:27  starter=survived expanded=killed   (2 failing)
+M24 bookstore/pricing.py:26  starter=survived expanded=killed   (3 failing)
+M25 bookstore/orders.py:16   starter=survived expanded=killed   (4 failing)
+M26 bookstore/orders.py:26   starter=survived expanded=killed   (4 failing)
+Working tree unchanged (SHA-256 of bookstore/*.py and tests/*.py identical).
+
+starter : killed 3, survived 23, invalid 0, timeout 0, score 11.5 %
+expanded: killed 24, survived 2, invalid 0, timeout 0, score 92.3 %
+Results written to evidence/04_mutation/round3/

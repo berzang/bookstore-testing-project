@@ -1,0 +1,143 @@
+M01 bookstore/pricing.py:2
+- if subtotal < 0:
++ if subtotal <= 0:
+
+.............................................F...FF..............F...... [ 97%]
+..                                                                       [100%]
+=================================== FAILURES ===================================
+_______________________ test_discount_boundaries[BV-D2] ________________________
+
+subtotal = 0, premium = True, coupon = False, expected_rate = 10
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, expected_rate",
+        [
+            pytest.param(0, True, False, 10, id="BV-D2"),
+            pytest.param(9_999, True, False, 10, id="BV-D3"),
+            pytest.param(10_000, True, False, 15, id="BV-D4"),
+            pytest.param(10_001, True, False, 15, id="BV-D5"),
+            pytest.param(0, False, True, 5, id="BV-D6"),
+            pytest.param(0, False, False, 0, id="BV-D7"),
+        ],
+    )
+    def test_discount_boundaries(subtotal, premium, coupon, expected_rate):
+        """P1, D1-D4"""
+>       assert discount_rate(subtotal, premium, coupon) == expected_rate
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pricing.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+subtotal = 0, premium = True, coupon = False
+
+    def discount_rate(subtotal, premium, coupon):
+        if subtotal <= 0:
+>           raise ValueError('negative subtotal')
+E           ValueError: negative subtotal
+
+bookstore/pricing.py:3: ValueError
+_______________________ test_discount_boundaries[BV-D6] ________________________
+
+subtotal = 0, premium = False, coupon = True, expected_rate = 5
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, expected_rate",
+        [
+            pytest.param(0, True, False, 10, id="BV-D2"),
+            pytest.param(9_999, True, False, 10, id="BV-D3"),
+            pytest.param(10_000, True, False, 15, id="BV-D4"),
+            pytest.param(10_001, True, False, 15, id="BV-D5"),
+            pytest.param(0, False, True, 5, id="BV-D6"),
+            pytest.param(0, False, False, 0, id="BV-D7"),
+        ],
+    )
+    def test_discount_boundaries(subtotal, premium, coupon, expected_rate):
+        """P1, D1-D4"""
+>       assert discount_rate(subtotal, premium, coupon) == expected_rate
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pricing.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+subtotal = 0, premium = False, coupon = True
+
+    def discount_rate(subtotal, premium, coupon):
+        if subtotal <= 0:
+>           raise ValueError('negative subtotal')
+E           ValueError: negative subtotal
+
+bookstore/pricing.py:3: ValueError
+_______________________ test_discount_boundaries[BV-D7] ________________________
+
+subtotal = 0, premium = False, coupon = False, expected_rate = 0
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, expected_rate",
+        [
+            pytest.param(0, True, False, 10, id="BV-D2"),
+            pytest.param(9_999, True, False, 10, id="BV-D3"),
+            pytest.param(10_000, True, False, 15, id="BV-D4"),
+            pytest.param(10_001, True, False, 15, id="BV-D5"),
+            pytest.param(0, False, True, 5, id="BV-D6"),
+            pytest.param(0, False, False, 0, id="BV-D7"),
+        ],
+    )
+    def test_discount_boundaries(subtotal, premium, coupon, expected_rate):
+        """P1, D1-D4"""
+>       assert discount_rate(subtotal, premium, coupon) == expected_rate
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pricing.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+subtotal = 0, premium = False, coupon = False
+
+    def discount_rate(subtotal, premium, coupon):
+        if subtotal <= 0:
+>           raise ValueError('negative subtotal')
+E           ValueError: negative subtotal
+
+bookstore/pricing.py:3: ValueError
+___________________________ test_order_total[BV-T1] ____________________________
+
+subtotal = 0, premium = False, coupon = False, express = False
+expected_total = 1000
+
+    @pytest.mark.parametrize(
+        "subtotal, premium, coupon, express, expected_total",
+        [
+            pytest.param(0, False, False, False, 1_000, id="BV-T1"),
+            pytest.param(9_999, True, False, False, 9_500, id="BV-T2"),
+            pytest.param(10_000, True, False, False, 9_000, id="BV-T3"),
+            pytest.param(10_001, True, False, False, 9_001, id="BV-T4"),
+            pytest.param(999, False, True, False, 1_950, id="BV-T5"),
+            pytest.param(15_000, True, False, False, 12_750, id="BV-T6"),
+            pytest.param(15_000, False, True, False, 14_250, id="BV-T7"),
+        ],
+    )
+    def test_order_total(subtotal, premium, coupon, express, expected_total):
+        """T1-T3"""
+>       assert order_total(subtotal, premium, coupon, express) == expected_total
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pricing.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+bookstore/pricing.py:26: in order_total
+    discount = subtotal * discount_rate(subtotal, premium, coupon) // 100
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+subtotal = 0, premium = False, coupon = False
+
+    def discount_rate(subtotal, premium, coupon):
+        if subtotal <= 0:
+>           raise ValueError('negative subtotal')
+E           ValueError: negative subtotal
+
+bookstore/pricing.py:3: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_pricing.py::test_discount_boundaries[BV-D2] - ValueError: n...
+FAILED tests/test_pricing.py::test_discount_boundaries[BV-D6] - ValueError: n...
+FAILED tests/test_pricing.py::test_discount_boundaries[BV-D7] - ValueError: n...
+FAILED tests/test_pricing.py::test_order_total[BV-T1] - ValueError: negative ...
+4 failed, 70 passed in 0.11s

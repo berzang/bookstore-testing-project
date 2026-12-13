@@ -1,0 +1,6 @@
+M26 bookstore/orders.py:26
+- order['status'] = 'SHIPPED'
++ order['status'] = 'CANCELLED'
+
+..                                                                       [100%]
+2 passed in 0.01s
