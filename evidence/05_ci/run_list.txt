@@ -1,0 +1,3 @@
+completed	success	Revert "TEMPORARY FAULT for CI demo: free shipping only above 15,000 …	Bookstore tests	main	push	49150750331	14s	2026-12-13T19:03:46Z
+completed	failure	TEMPORARY FAULT for CI demo: free shipping only above 15,000 (will be…	Bookstore tests	main	push	49150309387	16s	2026-12-13T18:59:53Z
+completed	success	Add mutation experiment (3 rounds), equivalence check and BV-T8/BV-T9	Bookstore tests	main	push	49149626317	17s	2026-12-13T18:53:10Z
