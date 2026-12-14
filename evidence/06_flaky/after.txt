@@ -1,0 +1,16 @@
+Target: flaky_demo/demo_after.py
+Date: 2026-12-14T13:19:35
+Python 3.12.16; test order shuffled randomly for every run
+
+run  1: PASS  order: cancel-unknown -> place     failed: -  (2 passed in 0.01s)
+run  2: PASS  order: place -> cancel-unknown     failed: -  (2 passed in 0.01s)
+run  3: PASS  order: place -> cancel-unknown     failed: -  (2 passed in 0.01s)
+run  4: PASS  order: place -> cancel-unknown     failed: -  (2 passed in 0.01s)
+run  5: PASS  order: place -> cancel-unknown     failed: -  (2 passed in 0.01s)
+run  6: PASS  order: place -> cancel-unknown     failed: -  (2 passed in 0.01s)
+run  7: PASS  order: cancel-unknown -> place     failed: -  (2 passed in 0.01s)
+run  8: PASS  order: cancel-unknown -> place     failed: -  (2 passed in 0.01s)
+run  9: PASS  order: cancel-unknown -> place     failed: -  (2 passed in 0.01s)
+run 10: PASS  order: cancel-unknown -> place     failed: -  (2 passed in 0.01s)
+
+Result: 10/10 runs passed, 0 failed

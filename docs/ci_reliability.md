@@ -103,4 +103,131 @@ newly introduced regression.
 
 ## 3. Flaky-test investigation
 
-_To be added._
+A flaky test is a test whose outcome changes between runs although the code
+under test has not changed. The cause studied here is **order dependence**:
+two tests that share mutable state, so the result depends on which test runs
+first.
+
+### 3.1 Setup
+
+The demonstration is kept apart from the final suite in `flaky_demo/`:
+
+| File | Purpose |
+|------|---------|
+| `flaky_demo/demo_before.py` | Two tests that share one module-level `SHOP = Bookstore({"A": 5})` |
+| `flaky_demo/demo_after.py` | The same two tests, each receiving a fresh `Bookstore({"A": 5})` from a fixture |
+| `flaky_demo/run_repeated.py` | Runs one version 10 times; before every run the order of the two tests is shuffled at random and passed to pytest explicitly (pytest keeps the command-line order) |
+
+The two tests are:
+
+- **place**: `test_place_order_returns_total`, which places order O1 for
+  2 copies of A at 1,000 and expects a total of 3,000 (2,000 + standard
+  shipping 1,000).
+- **cancel-unknown**: `test_unknown_order_cancel_leaves_stock_unchanged`,
+  which expects `cancel("UNKNOWN")` to raise `KeyError` and the stock to
+  still be `{"A": 5}`.
+
+The demo files are not named `test_*.py`, so the default pytest collection
+(used locally and in CI) does not pick them up: `pytest --collect-only`
+still reports 76 tests and none from `flaky_demo/`. The unstable test
+therefore never enters the final suite or the CI runs.
+
+Commands (from the repository root, virtual environment active):
+
+```bash
+python flaky_demo/run_repeated.py before
+python flaky_demo/run_repeated.py after
+```
+
+Each command prints the run table and writes it to `evidence/06_flaky/`.
+
+### 3.2 Before the repair (`evidence/06_flaky/before.txt`)
+
+| Run | Order | Outcome | Failed test |
+|-----|-------|---------|-------------|
+| 1 | place → cancel-unknown | FAIL | cancel-unknown |
+| 2 | place → cancel-unknown | FAIL | cancel-unknown |
+| 3 | place → cancel-unknown | FAIL | cancel-unknown |
+| 4 | place → cancel-unknown | FAIL | cancel-unknown |
+| 5 | cancel-unknown → place | PASS | – |
+| 6 | cancel-unknown → place | PASS | – |
+| 7 | place → cancel-unknown | FAIL | cancel-unknown |
+| 8 | cancel-unknown → place | PASS | – |
+| 9 | cancel-unknown → place | PASS | – |
+| 10 | place → cancel-unknown | FAIL | cancel-unknown |
+
+**Result: 4/10 runs passed, 6 failed.** The code did not change between
+runs; only the order did.
+
+Root cause: every failure occurred with the order place → cancel-unknown,
+and every pass with the opposite order. `SHOP` is created once when the
+module is imported, so both tests use the same object. When place runs
+first, it reduces the stock of A from 5 to 3 and stores order O1. The cancel
+call in cancel-unknown still raises `KeyError` as specified, but its second
+assertion then sees `{"A": 3}` instead of `{"A": 5}` and fails. When
+cancel-unknown runs first, it sees the initial stock and passes, and place
+is not affected by it. The failure is caused by the test design, not by a
+defect in `Bookstore`.
+
+### 3.3 Repair
+
+The shared object was replaced by a pytest fixture, which builds a new
+`Bookstore` for every test:
+
+```diff
+-SHOP = Bookstore({"A": 5})
++@pytest.fixture
++def shop():
++    return Bookstore({"A": 5})
+
+-def test_place_order_returns_total():
+-    assert SHOP.place("O1", "A", 2, 1_000) == 3_000
++def test_place_order_returns_total(shop):
++    assert shop.place("O1", "A", 2, 1_000) == 3_000
+
+-def test_unknown_order_cancel_leaves_stock_unchanged():
++def test_unknown_order_cancel_leaves_stock_unchanged(shop):
+     with pytest.raises(KeyError):
+-        SHOP.cancel("UNKNOWN")
+-    assert SHOP.stock == {"A": 5}
++        shop.cancel("UNKNOWN")
++    assert shop.stock == {"A": 5}
+```
+
+The assertions themselves are unchanged; only the source of the object
+changed. The repair does not hide a problem (no retry, no skip, no relaxed
+assertion): each test now starts from a known state.
+
+### 3.4 After the repair (`evidence/06_flaky/after.txt`)
+
+| Run | Order | Outcome |
+|-----|-------|---------|
+| 1 | cancel-unknown → place | PASS |
+| 2 | place → cancel-unknown | PASS |
+| 3 | place → cancel-unknown | PASS |
+| 4 | place → cancel-unknown | PASS |
+| 5 | place → cancel-unknown | PASS |
+| 6 | place → cancel-unknown | PASS |
+| 7 | cancel-unknown → place | PASS |
+| 8 | cancel-unknown → place | PASS |
+| 9 | cancel-unknown → place | PASS |
+| 10 | cancel-unknown → place | PASS |
+
+**Result: 10/10 runs passed.** Both orders occurred (5 times each),
+including the order that failed every time before the repair.
+
+### 3.5 Relation to the final suite
+
+The final suite follows the same rule as the repaired demo: there is no
+shared mutable state at module level. `tests/test_orders.py` obtains a new
+`Bookstore` from the `shop` and `placed` fixtures (or creates one inside the
+test), `tests/test_starter.py` creates one inside each test, and the pricing
+functions are pure. As an extra check, the 76 tests were run locally in
+reverse collection order and all passed. None of the CI runs in section 2
+showed a result that changed without a code change: runs 1 and 3 (identical
+code) both passed, and run 2 failed only because of the deliberate fault.
+
+In CI, an order-dependent test is especially harmful: it can turn a build
+red without any change in the product, or pass by luck and hide a real
+problem, so developers stop trusting red builds. Isolating test state with
+fixtures prevents this.
